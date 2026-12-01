@@ -98,9 +98,10 @@ the course whose `engine_name` is `The Last Black Box` to regenerate the
 top-level `boxes/<box>/README.md` files, even if that course has `generate` set
 to `false`.
 
-Lesson descriptions become `NOTE` callouts. Authored emphasis may use the
-GitHub-compatible `NOTE`, `TIP`, `IMPORTANT`, `WARNING`, or `CAUTION` callout
-syntax; it renders on both GitHub and the Zensical site.
+Lesson descriptions render as plain text with a bold `Summary:` prefix.
+Authored emphasis may use the GitHub-compatible `NOTE`, `TIP`, `IMPORTANT`,
+`WARNING`, or `CAUTION` callout syntax; it renders on both GitHub and the
+Zensical site.
 
 ## Choosing the right granularity
 
