@@ -31,8 +31,7 @@ Photoresistor (LDR)|Light-dependent resistor (GL5516 and GL5528)|2|Passive Elect
 <a href="https://vimeo.com/1000458082" title="Control+Click to watch in new tab"><img src="../../../../boxes/atoms/_resources/lessons/thumbnails/Atomic-Structure.gif" alt="Atomic Structure" width="480"/></a>
 </p>
 
-> [!NOTE]
-> A brief introduction to the physics of atoms, their parts (protons, neutrons, and electrons), and their classical vs. quantum structure.
+**Summary:** A brief introduction to the physics of atoms, their parts (protons, neutrons, and electrons), and their classical vs. quantum structure.
 
 
 - **TASK**: Draw your favorite atom in the "classical" style
@@ -45,8 +44,7 @@ Photoresistor (LDR)|Light-dependent resistor (GL5516 and GL5528)|2|Passive Elect
 <a href="https://vimeo.com/1028399080" title="Control+Click to watch in new tab"><img src="../../../../boxes/atoms/_resources/lessons/thumbnails/The-Periodic-Table.gif" alt="The Periodic Table" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Organizing the elements into a table reveals a regular pattern, which is linked to the fundamental chemical properties of each material.
+**Summary:** Organizing the elements into a table reveals a regular pattern, which is linked to the fundamental chemical properties of each material.
 
 
 - When you need it *(and you will)*, then you can find a copy of the periodic table [here](/boxes/atoms/_resources/images/periodic_table.png).
@@ -57,8 +55,7 @@ Photoresistor (LDR)|Light-dependent resistor (GL5516 and GL5528)|2|Passive Elect
 <a href="https://vimeo.com/1029691491" title="Control+Click to watch in new tab"><img src="../../../../boxes/atoms/_resources/lessons/thumbnails/Heat.gif" alt="Heat" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Atoms in every material are always moving. This motion of atoms (their average kinetic energy) is heat.
+**Summary:** Atoms in every material are always moving. This motion of atoms (their average kinetic energy) is heat.
 
 
 
@@ -68,8 +65,7 @@ Photoresistor (LDR)|Light-dependent resistor (GL5516 and GL5528)|2|Passive Elect
 <a href="https://vimeo.com/1000730032" title="Control+Click to watch in new tab"><img src="../../../../boxes/electrons/_resources/lessons/thumbnails/Voltage.gif" alt="Voltage" width="480"/></a>
 </p>
 
-> [!NOTE]
-> When there is more negative or positive charge in one location vs. another there is a *potential difference* between these locations. This *potential difference* is called a **voltage** and it creates a pressure that pushes electrons from the location with more negative charge to the location with less.
+**Summary:** When there is more negative or positive charge in one location vs. another there is a *potential difference* between these locations. This *potential difference* is called a **voltage** and it creates a pressure that pushes electrons from the location with more negative charge to the location with less.
 
 
 #### Watch this video: [Conductors](https://vimeo.com/1029337222)
@@ -77,8 +73,7 @@ Photoresistor (LDR)|Light-dependent resistor (GL5516 and GL5528)|2|Passive Elect
 <a href="https://vimeo.com/1029337222" title="Control+Click to watch in new tab"><img src="../../../../boxes/electrons/_resources/lessons/thumbnails/Conductors.gif" alt="Conductors" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Some materials have electrons in their outer orbitals that are happy to jump between neighboring atomic nuclei (of the same element). These electrons are "free" to move around the material. If we place such a material between two locations with a *potential difference* (voltage), then electrons will flow from the **(-)** location to the **(+)** location; the material will **conduct** electricity.
+**Summary:** Some materials have electrons in their outer orbitals that are happy to jump between neighboring atomic nuclei (of the same element). These electrons are "free" to move around the material. If we place such a material between two locations with a *potential difference* (voltage), then electrons will flow from the **(-)** location to the **(+)** location; the material will **conduct** electricity.
 
 
 #### Watch this video: [Batteries](https://vimeo.com/1029278169)
@@ -86,8 +81,7 @@ Photoresistor (LDR)|Light-dependent resistor (GL5516 and GL5528)|2|Passive Elect
 <a href="https://vimeo.com/1029278169" title="Control+Click to watch in new tab"><img src="../../../../boxes/electrons/_resources/lessons/thumbnails/Batteries.gif" alt="Batteries" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Generating a stable voltage requires a renewable source of electrons to maintain a *potential difference*. We can accomplish this with a (redox) chemical reaction inside the wonderfully useful device that we call a **battery**.
+**Summary:** Generating a stable voltage requires a renewable source of electrons to maintain a *potential difference*. We can accomplish this with a (redox) chemical reaction inside the wonderfully useful device that we call a **battery**.
 
 
 - **TASK**: Measure the voltage of a AA battery using your multimeter.
@@ -109,8 +103,7 @@ Photoresistor (LDR)|Light-dependent resistor (GL5516 and GL5528)|2|Passive Elect
 <a href="https://vimeo.com/1029334167/2492ff3542" title="Control+Click to watch in new tab"><img src="../../../../boxes/electrons/_resources/lessons/thumbnails/Current.gif" alt="Current" width="480"/></a>
 </p>
 
-> [!NOTE]
-> The rate at which electrons flow, measured as *#charges / second*, is called **current**. We use the unit *Amps* (A) and the circuit symbol **I**.
+**Summary:** The rate at which electrons flow, measured as *#charges / second*, is called **current**. We use the unit *Amps* (A) and the circuit symbol **I**.
 
 
 #### Watch this video: [Resistors](https://vimeo.com/1029696806)
@@ -118,8 +111,7 @@ Photoresistor (LDR)|Light-dependent resistor (GL5516 and GL5528)|2|Passive Elect
 <a href="https://vimeo.com/1029696806" title="Control+Click to watch in new tab"><img src="../../../../boxes/electrons/_resources/lessons/thumbnails/Resistors.gif" alt="Resistors" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Many materials hold onto their outer electrons and resist their movement. We can create mixtures of these "resisting" materials and better "conducting" materials, often in the form of ceramics, to create **resistors** with a range of different *resistance* values, which we measure in Ohms (&Omega;).
+**Summary:** Many materials hold onto their outer electrons and resist their movement. We can create mixtures of these "resisting" materials and better "conducting" materials, often in the form of ceramics, to create **resistors** with a range of different *resistance* values, which we measure in Ohms (&Omega;).
 
 
 - **TASK**: Measure the resistance of your resistors.
@@ -133,8 +125,7 @@ Photoresistor (LDR)|Light-dependent resistor (GL5516 and GL5528)|2|Passive Elect
 <a href="https://vimeo.com/1030776673" title="Control+Click to watch in new tab"><img src="../../../../boxes/electrons/_resources/lessons/thumbnails/NB3_Body.gif" alt="NB3 : Body" width="480"/></a>
 </p>
 
-> [!NOTE]
-> We will now start measuring and manipulating electricity, but first we will assemble a "prototyping platform" that also happens to be the **body** of your robot (NB3).
+**Summary:** We will now start measuring and manipulating electricity, but first we will assemble a "prototyping platform" that also happens to be the **body** of your robot (NB3).
 
 
 - **TASK**: Assemble the robot body (prototyping base board).
@@ -148,8 +139,7 @@ Photoresistor (LDR)|Light-dependent resistor (GL5516 and GL5528)|2|Passive Elect
 <a href="https://vimeo.com/1030783826" title="Control+Click to watch in new tab"><img src="../../../../boxes/electrons/_resources/lessons/thumbnails/NB3_Building-Circuits.gif" alt="NB3 : Building Circuits" width="480"/></a>
 </p>
 
-> [!NOTE]
-> With a voltage source (battery) and resistors, then we can start building "circuits" - complete paths of conduction that allow current to flow from a location with *less* electrons **(+)** to a location with *more* electrons **(-)**.
+**Summary:** With a voltage source (battery) and resistors, then we can start building "circuits" - complete paths of conduction that allow current to flow from a location with *less* electrons **(+)** to a location with *more* electrons **(-)**.
 
 
 - *Note*: This is *weird*. Electrons are the things moving. Shouldn't we say that current "flows" from the **(-)** area to the **(+)** area? Unfortunately, current was described before anyone knew about electrons and we are stuck with the following awkward convention: **Current is defined to flow from (+) to (-)**...even though we now know that electrons are moving the opposite direction.
@@ -166,8 +156,7 @@ Photoresistor (LDR)|Light-dependent resistor (GL5516 and GL5528)|2|Passive Elect
 <a href="https://vimeo.com/1029695302" title="Control+Click to watch in new tab"><img src="../../../../boxes/electrons/_resources/lessons/thumbnails/Ohms-Law.gif" alt="Ohm's Law" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Ohm's Law describes the relationship between Voltage, Current, and Resistance. It is not complicated, but it is very useful.
+**Summary:** Ohm's Law describes the relationship between Voltage, Current, and Resistance. It is not complicated, but it is very useful.
 
 
 - **TASK**: Does Ohm's Law hold? You know the voltage of the batteries (V) and the resistance of the resistor (R). Measure the current flowing (I) for different resistors and confirm that V = I*R.
@@ -180,8 +169,7 @@ Photoresistor (LDR)|Light-dependent resistor (GL5516 and GL5528)|2|Passive Elect
 <a href="https://vimeo.com/1030787469" title="Control+Click to watch in new tab"><img src="../../../../boxes/electrons/_resources/lessons/thumbnails/Voltage-Dividers.gif" alt="Voltage Dividers" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Controlling the level of voltage at different places in a circuit is critical to designing electronic devices.
+**Summary:** Controlling the level of voltage at different places in a circuit is critical to designing electronic devices.
 
 
 - **TASK**: Build a voltage divider using two resistors of the same value. Measure the intermediate voltage (between the resistors).
@@ -202,8 +190,7 @@ Photoresistor (LDR)|Light-dependent resistor (GL5516 and GL5528)|2|Passive Elect
 <a href="https://vimeo.com/1031477896" title="Control+Click to watch in new tab"><img src="../../../../boxes/sensors/_resources/lessons/thumbnails/Transducers.gif" alt="Transducers" width="480"/></a>
 </p>
 
-> [!NOTE]
-> A sensor converts (transduces) a physical quantity (light, heat, pressure, etc.) into an electrical signal (voltage, current, or resistance).
+**Summary:** A sensor converts (transduces) a physical quantity (light, heat, pressure, etc.) into an electrical signal (voltage, current, or resistance).
 
 
 
@@ -213,8 +200,7 @@ Photoresistor (LDR)|Light-dependent resistor (GL5516 and GL5528)|2|Passive Elect
 <a href="https://vimeo.com/1031479533" title="Control+Click to watch in new tab"><img src="../../../../boxes/sensors/_resources/lessons/thumbnails/NB3_Building-a-Light-Sensor.gif" alt="NB3 : Building a Light Sensor" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Your NB3 will use LDRs to convert light into voltage. Here you will build and test this light sensing circuit.
+**Summary:** Your NB3 will use LDRs to convert light into voltage. Here you will build and test this light sensing circuit.
 
 
 - **TASK**: Build a light sensor

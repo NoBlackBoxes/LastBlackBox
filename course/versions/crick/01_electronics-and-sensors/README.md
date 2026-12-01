@@ -42,8 +42,7 @@ Stereo Plug Terminal|3.5 mm plug to screw terminal|2|Auxiliary|[-D-](/boxes/magn
 <a href="https://vimeo.com/1000458082" title="Control+Click to watch in new tab"><img src="../../../../boxes/atoms/_resources/lessons/thumbnails/Atomic-Structure.gif" alt="Atomic Structure" width="480"/></a>
 </p>
 
-> [!NOTE]
-> A brief introduction to the physics of atoms, their parts (protons, neutrons, and electrons), and their classical vs. quantum structure.
+**Summary:** A brief introduction to the physics of atoms, their parts (protons, neutrons, and electrons), and their classical vs. quantum structure.
 
 
 - **TASK**: Draw your favorite atom in the "classical" style
@@ -56,8 +55,7 @@ Stereo Plug Terminal|3.5 mm plug to screw terminal|2|Auxiliary|[-D-](/boxes/magn
 <a href="https://vimeo.com/1028399080" title="Control+Click to watch in new tab"><img src="../../../../boxes/atoms/_resources/lessons/thumbnails/The-Periodic-Table.gif" alt="The Periodic Table" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Organizing the elements into a table reveals a regular pattern, which is linked to the fundamental chemical properties of each material.
+**Summary:** Organizing the elements into a table reveals a regular pattern, which is linked to the fundamental chemical properties of each material.
 
 
 - When you need it *(and you will)*, then you can find a copy of the periodic table [here](/boxes/atoms/_resources/images/periodic_table.png).
@@ -70,8 +68,7 @@ Stereo Plug Terminal|3.5 mm plug to screw terminal|2|Auxiliary|[-D-](/boxes/magn
 <a href="https://vimeo.com/1000730032" title="Control+Click to watch in new tab"><img src="../../../../boxes/electrons/_resources/lessons/thumbnails/Voltage.gif" alt="Voltage" width="480"/></a>
 </p>
 
-> [!NOTE]
-> When there is more negative or positive charge in one location vs. another there is a *potential difference* between these locations. This *potential difference* is called a **voltage** and it creates a pressure that pushes electrons from the location with more negative charge to the location with less.
+**Summary:** When there is more negative or positive charge in one location vs. another there is a *potential difference* between these locations. This *potential difference* is called a **voltage** and it creates a pressure that pushes electrons from the location with more negative charge to the location with less.
 
 
 #### Watch this video: [Conductors](https://vimeo.com/1029337222)
@@ -79,8 +76,7 @@ Stereo Plug Terminal|3.5 mm plug to screw terminal|2|Auxiliary|[-D-](/boxes/magn
 <a href="https://vimeo.com/1029337222" title="Control+Click to watch in new tab"><img src="../../../../boxes/electrons/_resources/lessons/thumbnails/Conductors.gif" alt="Conductors" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Some materials have electrons in their outer orbitals that are happy to jump between neighboring atomic nuclei (of the same element). These electrons are "free" to move around the material. If we place such a material between two locations with a *potential difference* (voltage), then electrons will flow from the **(-)** location to the **(+)** location; the material will **conduct** electricity.
+**Summary:** Some materials have electrons in their outer orbitals that are happy to jump between neighboring atomic nuclei (of the same element). These electrons are "free" to move around the material. If we place such a material between two locations with a *potential difference* (voltage), then electrons will flow from the **(-)** location to the **(+)** location; the material will **conduct** electricity.
 
 
 #### Watch this video: [Batteries](https://vimeo.com/1029278169)
@@ -88,8 +84,7 @@ Stereo Plug Terminal|3.5 mm plug to screw terminal|2|Auxiliary|[-D-](/boxes/magn
 <a href="https://vimeo.com/1029278169" title="Control+Click to watch in new tab"><img src="../../../../boxes/electrons/_resources/lessons/thumbnails/Batteries.gif" alt="Batteries" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Generating a stable voltage requires a renewable source of electrons to maintain a *potential difference*. We can accomplish this with a (redox) chemical reaction inside the wonderfully useful device that we call a **battery**.
+**Summary:** Generating a stable voltage requires a renewable source of electrons to maintain a *potential difference*. We can accomplish this with a (redox) chemical reaction inside the wonderfully useful device that we call a **battery**.
 
 
 - **TASK**: Measure the voltage of a AA battery using your multimeter.
@@ -111,8 +106,7 @@ Stereo Plug Terminal|3.5 mm plug to screw terminal|2|Auxiliary|[-D-](/boxes/magn
 <a href="https://vimeo.com/1029334167/2492ff3542" title="Control+Click to watch in new tab"><img src="../../../../boxes/electrons/_resources/lessons/thumbnails/Current.gif" alt="Current" width="480"/></a>
 </p>
 
-> [!NOTE]
-> The rate at which electrons flow, measured as *#charges / second*, is called **current**. We use the unit *Amps* (A) and the circuit symbol **I**.
+**Summary:** The rate at which electrons flow, measured as *#charges / second*, is called **current**. We use the unit *Amps* (A) and the circuit symbol **I**.
 
 
 #### Watch this video: [Resistors](https://vimeo.com/1029696806)
@@ -120,8 +114,7 @@ Stereo Plug Terminal|3.5 mm plug to screw terminal|2|Auxiliary|[-D-](/boxes/magn
 <a href="https://vimeo.com/1029696806" title="Control+Click to watch in new tab"><img src="../../../../boxes/electrons/_resources/lessons/thumbnails/Resistors.gif" alt="Resistors" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Many materials hold onto their outer electrons and resist their movement. We can create mixtures of these "resisting" materials and better "conducting" materials, often in the form of ceramics, to create **resistors** with a range of different *resistance* values, which we measure in Ohms (&Omega;).
+**Summary:** Many materials hold onto their outer electrons and resist their movement. We can create mixtures of these "resisting" materials and better "conducting" materials, often in the form of ceramics, to create **resistors** with a range of different *resistance* values, which we measure in Ohms (&Omega;).
 
 
 - **TASK**: Measure the resistance of your resistors.
@@ -135,8 +128,7 @@ Stereo Plug Terminal|3.5 mm plug to screw terminal|2|Auxiliary|[-D-](/boxes/magn
 <a href="https://vimeo.com/1029695302" title="Control+Click to watch in new tab"><img src="../../../../boxes/electrons/_resources/lessons/thumbnails/Ohms-Law.gif" alt="Ohm's Law" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Ohm's Law describes the relationship between Voltage, Current, and Resistance. It is not complicated, but it is very useful.
+**Summary:** Ohm's Law describes the relationship between Voltage, Current, and Resistance. It is not complicated, but it is very useful.
 
 
 - **TASK**: Does Ohm's Law hold? You know the voltage of the batteries (V) and the resistance of the resistor (R). Measure the current flowing (I) for different resistors and confirm that V = I*R.
@@ -149,8 +141,7 @@ Stereo Plug Terminal|3.5 mm plug to screw terminal|2|Auxiliary|[-D-](/boxes/magn
 <a href="https://vimeo.com/1029693122" title="Control+Click to watch in new tab"><img src="../../../../boxes/electrons/_resources/lessons/thumbnails/Power.gif" alt="Power" width="480"/></a>
 </p>
 
-> [!NOTE]
-> When electrons move through a circuit, they deliver power (some amount of energy in some amount of time). This power can be used to do useful things: make a motor move, light a lamp, or generate heat. If we deliver too little power, then our electronic device may not work as designed. If we deliver too much, then it may never work again. We measure power in Watts.
+**Summary:** When electrons move through a circuit, they deliver power (some amount of energy in some amount of time). This power can be used to do useful things: make a motor move, light a lamp, or generate heat. If we deliver too little power, then our electronic device may not work as designed. If we deliver too much, then it may never work again. We measure power in Watts.
 
 
 
@@ -160,8 +151,7 @@ Stereo Plug Terminal|3.5 mm plug to screw terminal|2|Auxiliary|[-D-](/boxes/magn
 <a href="https://vimeo.com/1030776673" title="Control+Click to watch in new tab"><img src="../../../../boxes/electrons/_resources/lessons/thumbnails/NB3_Body.gif" alt="NB3 : Body" width="480"/></a>
 </p>
 
-> [!NOTE]
-> We will now start measuring and manipulating electricity, but first we will assemble a "prototyping platform" that also happens to be the **body** of your robot (NB3).
+**Summary:** We will now start measuring and manipulating electricity, but first we will assemble a "prototyping platform" that also happens to be the **body** of your robot (NB3).
 
 
 - **TASK**: Assemble the robot body (prototyping base board).
@@ -175,8 +165,7 @@ Stereo Plug Terminal|3.5 mm plug to screw terminal|2|Auxiliary|[-D-](/boxes/magn
 <a href="https://vimeo.com/1030783826" title="Control+Click to watch in new tab"><img src="../../../../boxes/electrons/_resources/lessons/thumbnails/NB3_Building-Circuits.gif" alt="NB3 : Building Circuits" width="480"/></a>
 </p>
 
-> [!NOTE]
-> With a voltage source (battery) and resistors, then we can start building "circuits" - complete paths of conduction that allow current to flow from a location with *less* electrons **(+)** to a location with *more* electrons **(-)**.
+**Summary:** With a voltage source (battery) and resistors, then we can start building "circuits" - complete paths of conduction that allow current to flow from a location with *less* electrons **(+)** to a location with *more* electrons **(-)**.
 
 
 - *Note*: This is *weird*. Electrons are the things moving. Shouldn't we say that current "flows" from the **(-)** area to the **(+)** area? Unfortunately, current was described before anyone knew about electrons and we are stuck with the following awkward convention: **Current is defined to flow from (+) to (-)**...even though we now know that electrons are moving the opposite direction.
@@ -195,8 +184,7 @@ Stereo Plug Terminal|3.5 mm plug to screw terminal|2|Auxiliary|[-D-](/boxes/magn
 <a href="https://vimeo.com/1030787469" title="Control+Click to watch in new tab"><img src="../../../../boxes/electrons/_resources/lessons/thumbnails/Voltage-Dividers.gif" alt="Voltage Dividers" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Controlling the level of voltage at different places in a circuit is critical to designing electronic devices.
+**Summary:** Controlling the level of voltage at different places in a circuit is critical to designing electronic devices.
 
 
 - **TASK**: Build a voltage divider using two resistors of the same value. Measure the intermediate voltage (between the resistors).
@@ -215,8 +203,7 @@ Stereo Plug Terminal|3.5 mm plug to screw terminal|2|Auxiliary|[-D-](/boxes/magn
 <a href="https://vimeo.com/1030790826" title="Control+Click to watch in new tab"><img src="../../../../boxes/electrons/_resources/lessons/thumbnails/NB3_Building-Voltage-Dividers.gif" alt="NB3 : Building Voltage Dividers" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Step-by-step guide to building and testing voltage dividers with discrete resistors and a potentiometer.
+**Summary:** Step-by-step guide to building and testing voltage dividers with discrete resistors and a potentiometer.
 
 
 #### Watch this video: [Transducers](https://vimeo.com/1031477896)
@@ -224,8 +211,7 @@ Stereo Plug Terminal|3.5 mm plug to screw terminal|2|Auxiliary|[-D-](/boxes/magn
 <a href="https://vimeo.com/1031477896" title="Control+Click to watch in new tab"><img src="../../../../boxes/sensors/_resources/lessons/thumbnails/Transducers.gif" alt="Transducers" width="480"/></a>
 </p>
 
-> [!NOTE]
-> A sensor converts (transduces) a physical quantity (light, heat, pressure, etc.) into an electrical signal (voltage, current, or resistance).
+**Summary:** A sensor converts (transduces) a physical quantity (light, heat, pressure, etc.) into an electrical signal (voltage, current, or resistance).
 
 
 
@@ -235,8 +221,7 @@ Stereo Plug Terminal|3.5 mm plug to screw terminal|2|Auxiliary|[-D-](/boxes/magn
 <a href="https://vimeo.com/1031272573" title="Control+Click to watch in new tab"><img src="../../../../boxes/magnets/_resources/lessons/thumbnails/Ferromagnetism.gif" alt="Ferromagnetism" width="480"/></a>
 </p>
 
-> [!NOTE]
-> A mysterious force found in certain types of "magical" materials, ferromagnetism was known about and used for thousands of years, but it was only understood quite recently.
+**Summary:** A mysterious force found in certain types of "magical" materials, ferromagnetism was known about and used for thousands of years, but it was only understood quite recently.
 
 
 #### Watch this video: [Electromagnets](https://vimeo.com/1031275874)
@@ -244,8 +229,7 @@ Stereo Plug Terminal|3.5 mm plug to screw terminal|2|Auxiliary|[-D-](/boxes/magn
 <a href="https://vimeo.com/1031275874" title="Control+Click to watch in new tab"><img src="../../../../boxes/magnets/_resources/lessons/thumbnails/Electromagnets.gif" alt="Electromagnets" width="480"/></a>
 </p>
 
-> [!NOTE]
-> When electrons move they create a (weak) magnetic field. With clever geometry we can make this field much, much stronger.
+**Summary:** When electrons move they create a (weak) magnetic field. With clever geometry we can make this field much, much stronger.
 
 
 
@@ -255,8 +239,7 @@ Stereo Plug Terminal|3.5 mm plug to screw terminal|2|Auxiliary|[-D-](/boxes/magn
 <a href="https://vimeo.com/1031627739" title="Control+Click to watch in new tab"><img src="../../../../boxes/motors/_resources/lessons/thumbnails/DC-Motors.gif" alt="DC Motors" width="480"/></a>
 </p>
 
-> [!NOTE]
-> An electric motor converts current into rotation using electromagnets that are turned on and off in a coordinated pattern. Different types of motors (stepper, brushed, or brushless) use different strategies (circuits) for this coordination.
+**Summary:** An electric motor converts current into rotation using electromagnets that are turned on and off in a coordinated pattern. Different types of motors (stepper, brushed, or brushless) use different strategies (circuits) for this coordination.
 
 
 - **TASK**: Play with your brushed DC motor. Spin it forwards *and* backwards...
@@ -272,8 +255,7 @@ Stereo Plug Terminal|3.5 mm plug to screw terminal|2|Auxiliary|[-D-](/boxes/magn
 <a href="https://vimeo.com/1032460818" title="Control+Click to watch in new tab"><img src="../../../../boxes/transistors/_resources/lessons/thumbnails/Semiconductors.gif" alt="Semiconductors" width="480"/></a>
 </p>
 
-> [!NOTE]
-> We can modify a pure crystal of certain elements (e.g. silicon) to change how well they conduct electricity.
+**Summary:** We can modify a pure crystal of certain elements (e.g. silicon) to change how well they conduct electricity.
 
 
 #### Watch this video: [Diodes](https://vimeo.com/1032443724)
@@ -281,8 +263,7 @@ Stereo Plug Terminal|3.5 mm plug to screw terminal|2|Auxiliary|[-D-](/boxes/magn
 <a href="https://vimeo.com/1032443724" title="Control+Click to watch in new tab"><img src="../../../../boxes/transistors/_resources/lessons/thumbnails/Diodes.gif" alt="Diodes" width="480"/></a>
 </p>
 
-> [!NOTE]
-> The chemical and electrical equilibrium between charge carriers creates a potential across the PN junction. This junction potential only permits current flow in one direction, which gives **diodes** there delightfully non-linear behavior.
+**Summary:** The chemical and electrical equilibrium between charge carriers creates a potential across the PN junction. This junction potential only permits current flow in one direction, which gives **diodes** there delightfully non-linear behavior.
 
 
 - **TASK**: Illuminate a light-emitting diode (LED). *Remember the current limiting resistor!*
@@ -295,8 +276,7 @@ Stereo Plug Terminal|3.5 mm plug to screw terminal|2|Auxiliary|[-D-](/boxes/magn
 <a href="https://vimeo.com/1032452466" title="Control+Click to watch in new tab"><img src="../../../../boxes/transistors/_resources/lessons/thumbnails/Transistors-MOSFETs.gif" alt="Transistors (MOSFETs)" width="480"/></a>
 </p>
 
-> [!NOTE]
-> MOSFETs are the thing that humans have built more of than anything else. They must be useful! Let's discuss what they are and how they work.
+**Summary:** MOSFETs are the thing that humans have built more of than anything else. They must be useful! Let's discuss what they are and how they work.
 
 
 - **TASK**: Measure the threshold voltage that opens your MOSFET gate. Compare it to the "expected" range listed in the
@@ -312,8 +292,7 @@ Stereo Plug Terminal|3.5 mm plug to screw terminal|2|Auxiliary|[-D-](/boxes/magn
 <a href="https://vimeo.com/1031277112" title="Control+Click to watch in new tab"><img src="../../../../boxes/magnets/_resources/lessons/thumbnails/NB3_Building-a-Speaker.gif" alt="NB3 : Building a Speaker" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Oscillating current in a coil creates a dynamic magnetic field. Let's turn these oscillations into sound.
+**Summary:** Oscillating current in a coil creates a dynamic magnetic field. Let's turn these oscillations into sound.
 
 
 #### Watch this video: [NB3 : Building a Light Sensor](https://vimeo.com/1031479533)
@@ -321,8 +300,7 @@ Stereo Plug Terminal|3.5 mm plug to screw terminal|2|Auxiliary|[-D-](/boxes/magn
 <a href="https://vimeo.com/1031479533" title="Control+Click to watch in new tab"><img src="../../../../boxes/sensors/_resources/lessons/thumbnails/NB3_Building-a-Light-Sensor.gif" alt="NB3 : Building a Light Sensor" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Your NB3 will use LDRs to convert light into voltage. Here you will build and test this light sensing circuit.
+**Summary:** Your NB3 will use LDRs to convert light into voltage. Here you will build and test this light sensing circuit.
 
 
 - **TASK**: Build a light sensor
@@ -337,8 +315,7 @@ Stereo Plug Terminal|3.5 mm plug to screw terminal|2|Auxiliary|[-D-](/boxes/magn
 <a href="https://vimeo.com/1032454998" title="Control+Click to watch in new tab"><img src="../../../../boxes/transistors/_resources/lessons/thumbnails/NB3_Building-a-Light-Sensitive-Motor.gif" alt="NB3 : Building a Light-Sensitive Motor" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Let's make something move in response to light!
+**Summary:** Let's make something move in response to light!
 
 
 - **TASK**: Use a MOSFET transistor to control how much current is flowing through your motor and gate the MOSFET with the output voltage from your light sensor...creating a motor that spins when the light is **ON** and stops when the light is **OFF**, or the other way around.

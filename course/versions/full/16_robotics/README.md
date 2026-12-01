@@ -20,8 +20,7 @@ DC Gearbox Motor|TT Gearbox DC Motor - 200RPM - 3 to 6VDC and wheel|2|Large (100
 
 ## Robotics
 ### Reflexes
-> [!NOTE]
-> Simple sensory-motor loops that underlie essential behaviour.
+**Summary:** Simple sensory-motor loops that underlie essential behaviour.
 
 
 
@@ -31,8 +30,7 @@ DC Gearbox Motor|TT Gearbox DC Motor - 200RPM - 3 to 6VDC and wheel|2|Large (100
 <a href="https://vimeo.com/1034800702" title="Control+Click to watch in new tab"><img src="../../../../boxes/robotics/_resources/lessons/thumbnails/NB3_Muscles-Servos.gif" alt="NB3 : Muscles (Servos)" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Let's build your robot's movement system (using servo motors).
+**Summary:** Let's build your robot's movement system (using servo motors).
 
 
 - **TASK**: Mount the servo motors and wheels to your NB3.
@@ -83,8 +81,7 @@ void loop() {
 > One servo motor should spin forwards and backwards, then the other...and then repeat.
 
 ### NB3 : Muscles (DC Gear Motors)
-> [!NOTE]
-> Let's build your robot's movement system (using brushed DC gear motors).
+**Summary:** Let's build your robot's movement system (using brushed DC gear motors).
 
 
 - **TASK**: Mount the DC gear motors and wheels to your NB3.
@@ -97,8 +94,7 @@ void loop() {
 <a href="https://vimeo.com/1034797327" title="Control+Click to watch in new tab"><img src="../../../../boxes/robotics/_resources/lessons/thumbnails/NB3_Ball-Caster.gif" alt="NB3 : Ball Caster" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Let's add a front wheel (ball caster) to keep your NB3 from dragging its face on the ground.
+**Summary:** Let's add a front wheel (ball caster) to keep your NB3 from dragging its face on the ground.
 
 
 - **TASK**: Mount caster (ball bearing) to the front of your NB3.
@@ -111,8 +107,7 @@ void loop() {
 <a href="https://vimeo.com/1034798460" title="Control+Click to watch in new tab"><img src="../../../../boxes/robotics/_resources/lessons/thumbnails/NB3_Build-a-Braitenberg-Vehicle.gif" alt="NB3 : Build a Braitenberg Vehicle" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Here we create the first Braitenberg Vehicle, a simple sensory-motor feedback loop connecting two light sensors to the motion of two wheels.
+**Summary:** Here we create the first Braitenberg Vehicle, a simple sensory-motor feedback loop connecting two light sensors to the motion of two wheels.
 
 
 - A Braitenberg Vehicle can show complex behaviour, appearing to seek out light and avoid shadows, but the underlying control circuit is extremely simple.

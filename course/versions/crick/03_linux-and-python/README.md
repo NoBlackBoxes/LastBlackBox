@@ -33,8 +33,7 @@ Velcro Patch|Velcro adhesive|1|Medium (011)|[-D-](/boxes/power/)|[-L-](https://w
 <a href="https://vimeo.com/1035304311" title="Control+Click to watch in new tab"><img src="../../../../boxes/power/_resources/lessons/thumbnails/DC-DC-Converters.gif" alt="DC-DC Converters" width="480"/></a>
 </p>
 
-> [!NOTE]
-> How does efficient DC to DC conversion work? Buck and Boost.
+**Summary:** How does efficient DC to DC conversion work? Buck and Boost.
 
 
 #### Watch this video: [NB3 : Battery Pack](https://vimeo.com/1042781111)
@@ -42,8 +41,7 @@ Velcro Patch|Velcro adhesive|1|Medium (011)|[-D-](/boxes/power/)|[-L-](https://w
 <a href="https://vimeo.com/1042781111" title="Control+Click to watch in new tab"><img src="../../../../boxes/power/_resources/lessons/thumbnails/NB3_Battery-Pack.gif" alt="NB3 : Battery Pack" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Let's install a rechargeable NiMH battery pack on our NB3.
+**Summary:** Let's install a rechargeable NiMH battery pack on our NB3.
 
 
 - **TASK**: Add a NiMH rechargeable 9.6 volt battery pack to your NB3.
@@ -56,8 +54,7 @@ Velcro Patch|Velcro adhesive|1|Medium (011)|[-D-](/boxes/power/)|[-L-](https://w
 <a href="https://vimeo.com/1035306761" title="Control+Click to watch in new tab"><img src="../../../../boxes/power/_resources/lessons/thumbnails/NB3_Power-Supply.gif" alt="NB3 : Power Supply" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Let's install a DC-DC power supply on our NB3.
+**Summary:** Let's install a DC-DC power supply on our NB3.
 
 
 - **TASK**: Add a (regulated) 5 volt power supply to your robot, which you can use while debugging to save your AA batteries and to provide enough power for the Raspberry Pi computer.
@@ -73,8 +70,7 @@ Velcro Patch|Velcro adhesive|1|Medium (011)|[-D-](/boxes/power/)|[-L-](https://w
 <a href="https://vimeo.com/1036096746" title="Control+Click to watch in new tab"><img src="../../../../boxes/systems/_resources/lessons/thumbnails/Operating-Systems.gif" alt="Operating Systems" width="480"/></a>
 </p>
 
-> [!NOTE]
-> As computer hardware became much more capable, software was developed to manage this complexity and power. This software took responsibility for managing access to the computer's resources: processing, memory, and devices. These days, when we *operate* a computer, we rarely interact directly with the hardware. Instead, we talk to this control software, which we call an **operating system**.
+**Summary:** As computer hardware became much more capable, software was developed to manage this complexity and power. This software took responsibility for managing access to the computer's resources: processing, memory, and devices. These days, when we *operate* a computer, we rarely interact directly with the hardware. Instead, we talk to this control software, which we call an **operating system**.
 
 
 - **TASK**: Install the Linux-based Raspberry Pi OS on your NB3
@@ -88,8 +84,7 @@ Velcro Patch|Velcro adhesive|1|Medium (011)|[-D-](/boxes/power/)|[-L-](https://w
 <a href="https://vimeo.com/1036086160" title="Control+Click to watch in new tab"><img src="../../../../boxes/systems/_resources/lessons/thumbnails/Multi-Tasking.gif" alt="Multi-Tasking" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Back when computers were very expensive mainframes, some clever software engineers developed strategies to share the computer's resources between multiple users, running multiple different tasks, at the same time. These "scheduling" programs still form the basis of our modern **multi-tasking** operating systems.
+**Summary:** Back when computers were very expensive mainframes, some clever software engineers developed strategies to share the computer's resources between multiple users, running multiple different tasks, at the same time. These "scheduling" programs still form the basis of our modern **multi-tasking** operating systems.
 
 
 - **TASK**: Develop a multi-tasking "scheduling" program for your microcontroller.
@@ -102,8 +97,7 @@ Velcro Patch|Velcro adhesive|1|Medium (011)|[-D-](/boxes/power/)|[-L-](https://w
 <a href="https://vimeo.com/1036089510" title="Control+Click to watch in new tab"><img src="../../../../boxes/systems/_resources/lessons/thumbnails/NB3_Midbrain.gif" alt="NB3 : Midbrain" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Now we will add a more powerful computer (Raspberry Pi) to your NB3's midbrain.
+**Summary:** Now we will add a more powerful computer (Raspberry Pi) to your NB3's midbrain.
 
 
 - **TASK**: Mount a Raspberry Pi on your robot (and connect its power inputs using your *shortest* jumper cables, 2x5V and 2x0V from the NB3, to the correct GPIO pins on the RPi...please *double-check* the pin numbers)
@@ -117,8 +111,7 @@ Velcro Patch|Velcro adhesive|1|Medium (011)|[-D-](/boxes/power/)|[-L-](https://w
 <a href="https://vimeo.com/1036095710" title="Control+Click to watch in new tab"><img src="../../../../boxes/systems/_resources/lessons/thumbnails/NB3_RPiOS.gif" alt="NB3 : RPiOS" width="480"/></a>
 </p>
 
-> [!NOTE]
-> After mounting and wiring your NB3's midbrain computer, you must now give it some core software to run...an operating system.
+**Summary:** After mounting and wiring your NB3's midbrain computer, you must now give it some core software to run...an operating system.
 
 
 - **TASK**: Install the Linux-based Raspberry Pi OS on your NB3
@@ -132,8 +125,7 @@ Velcro Patch|Velcro adhesive|1|Medium (011)|[-D-](/boxes/power/)|[-L-](https://w
 <a href="https://vimeo.com/1036391512" title="Control+Click to watch in new tab"><img src="../../../../boxes/systems/_resources/lessons/thumbnails/NB3_Connecting-to-RPi.gif" alt="NB3 : Connecting to RPi" width="480"/></a>
 </p>
 
-> [!NOTE]
-> When you have installed your NB3's operating system, then you can power it on and try to connect to it from your Host computer over WiFi or UART.
+**Summary:** When you have installed your NB3's operating system, then you can power it on and try to connect to it from your Host computer over WiFi or UART.
 
 
 - **TASK**: Connect to your NB3 via WiFi
@@ -150,8 +142,7 @@ Velcro Patch|Velcro adhesive|1|Medium (011)|[-D-](/boxes/power/)|[-L-](https://w
 <a href="https://vimeo.com/1036829527" title="Control+Click to watch in new tab"><img src="../../../../boxes/linux/_resources/lessons/thumbnails/Navigating-the-Command-Line.gif" alt="Navigating the Command Line" width="480"/></a>
 </p>
 
-> [!NOTE]
-> The original user interfaces were entirely based on text. You typed commands as a line of text into your terminal console and received the result as a string of characters on the screen. Navigating this **command line** remains a useful skill, and a necessary one when working with remote machines.
+**Summary:** The original user interfaces were entirely based on text. You typed commands as a line of text into your terminal console and received the result as a string of characters on the screen. Navigating this **command line** remains a useful skill, and a necessary one when working with remote machines.
 
 
 - **TASK**: Explore Linux. Spend any extra time you have fiddling, playing with the UNIX approach to controlling a computer. Create some folders. Edit some files.
@@ -164,8 +155,7 @@ Velcro Patch|Velcro adhesive|1|Medium (011)|[-D-](/boxes/power/)|[-L-](https://w
 <a href="https://vimeo.com/1036825331" title="Control+Click to watch in new tab"><img src="../../../../boxes/linux/_resources/lessons/thumbnails/Git.gif" alt="Git" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Git is a program that keeps track of changes to your files. It is very useful when developing code. This entire course is stored as a git "repository" on GitHub.
+**Summary:** Git is a program that keeps track of changes to your files. It is very useful when developing code. This entire course is stored as a git "repository" on GitHub.
 
 
 - **TASK**: "Clone" (copy) all of the contents in the LastBlackBox GitHub repository directly to your NB3's midbrain. **It is very important that you clone the LBB repo to a specific folder ("NoBlackBoxes") in your NB3's home directory**.
@@ -192,8 +182,7 @@ git clone --depth 1 https://github.com/NoBlackBoxes/LastBlackBox
 <a href="https://vimeo.com/1036834036" title="Control+Click to watch in new tab"><img src="../../../../boxes/linux/_resources/lessons/thumbnails/Package-Managers.gif" alt="Package Managers" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Installing and "managing" software can get complicated. Programs that help coordinate this process are called **package managers**.
+**Summary:** Installing and "managing" software can get complicated. Programs that help coordinate this process are called **package managers**.
 
 
 
@@ -203,8 +192,7 @@ git clone --depth 1 https://github.com/NoBlackBoxes/LastBlackBox
 <a href="https://vimeo.com/1042618092" title="Control+Click to watch in new tab"><img src="../../../../boxes/python/_resources/lessons/thumbnails/Introducing-the-Interpreter.gif" alt="Introducing the Interpreter" width="480"/></a>
 </p>
 
-> [!NOTE]
-> What is Python? Where is it? How does it work? How can it work for you?
+**Summary:** What is Python? Where is it? How does it work? How can it work for you?
 
 
 - **TASK**: Say "hello world" in Python
@@ -220,8 +208,7 @@ git clone --depth 1 https://github.com/NoBlackBoxes/LastBlackBox
 <a href="https://vimeo.com/1042637566" title="Control+Click to watch in new tab"><img src="../../../../boxes/python/_resources/lessons/thumbnails/Virtual-Environments.gif" alt="Virtual Environments" width="480"/></a>
 </p>
 
-> [!NOTE]
-> We will next create a Python **virtual environment** on our NB3 that will isolate the specific Python packages we require for the course from the Python packages used by the Raspberry Pi's operating system.
+**Summary:** We will next create a Python **virtual environment** on our NB3 that will isolate the specific Python packages we require for the course from the Python packages used by the Raspberry Pi's operating system.
 
 
 - **TASK**: Create a "virtual environment" called LBB
@@ -252,8 +239,7 @@ source ${HOME}/.bashrc
 > You should now hav an image of your plot saved, which you can open and view inside VS code.
 
 ### NB3 : Playing With Python
-> [!NOTE]
-> Let's see what Python can do...and get used to what it "feels like" to do stuff with Python.
+**Summary:** Let's see what Python can do...and get used to what it "feels like" to do stuff with Python.
 
 
 - **TASK**: Let's make some fun things using Python
@@ -268,8 +254,7 @@ source ${HOME}/.bashrc
 <a href="https://vimeo.com/1127178041" title="Control+Click to watch in new tab"><img src="../../../../boxes/networks/_resources/lessons/thumbnails/Physical-Layers.gif" alt="Physical Layers" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Connections must be made between computers in order for them to communicate. These can be wires carrying electrical signals (from just one or two wires for serial connections to many wires for parallel connections) or wireless (most often using light, i.e. radio waves). This is the physical layer of the network...and a message may traverse many different types of physical connections on its path from the sender to the receiver.
+**Summary:** Connections must be made between computers in order for them to communicate. These can be wires carrying electrical signals (from just one or two wires for serial connections to many wires for parallel connections) or wireless (most often using light, i.e. radio waves). This is the physical layer of the network...and a message may traverse many different types of physical connections on its path from the sender to the receiver.
 
 
 #### Watch this video: [NB3 : Develop a Protocol](https://vimeo.com/1042782602)
@@ -277,8 +262,7 @@ source ${HOME}/.bashrc
 <a href="https://vimeo.com/1042782602" title="Control+Click to watch in new tab"><img src="../../../../boxes/networks/_resources/lessons/thumbnails/NB3_Develop-a-Protocol.gif" alt="NB3 : Develop a Protocol" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Let's develop a simple network protocol for communication between our NB3's midbrain computer and hindbrain microcontroller.
+**Summary:** Let's develop a simple network protocol for communication between our NB3's midbrain computer and hindbrain microcontroller.
 
 - Decide on your command format (x,o)
 - Run command server on your hindbrain
@@ -291,8 +275,7 @@ source ${HOME}/.bashrc
 <a href="https://vimeo.com/1042784651" title="Control+Click to watch in new tab"><img src="../../../../boxes/networks/_resources/lessons/thumbnails/NB3_Remote-Control-NB3-TUI.gif" alt="NB3 : Remote Control NB3 (TUI)" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Let's remotely control our NB3 using a simple text-based user interface (TUI). We will detect a keypress in the terminal and send the appropriate command to our hindbrain motor controller.
+**Summary:** Let's remotely control our NB3 using a simple text-based user interface (TUI). We will detect a keypress in the terminal and send the appropriate command to our hindbrain motor controller.
 
 - **GOAL**: Press a key on your PC and have your NB3 respond. If you detect different keys, then you can have your NB3 respond with different behaviors/directions.
 

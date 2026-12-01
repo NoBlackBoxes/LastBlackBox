@@ -15,8 +15,7 @@ Name|Description| # |Package|Data|Supplier|
 <a href="https://vimeo.com/1042618092" title="Control+Click to watch in new tab"><img src="../../../../boxes/python/_resources/lessons/thumbnails/Introducing-the-Interpreter.gif" alt="Introducing the Interpreter" width="480"/></a>
 </p>
 
-> [!NOTE]
-> What is Python? Where is it? How does it work? How can it work for you?
+**Summary:** What is Python? Where is it? How does it work? How can it work for you?
 
 
 - **TASK**: Say "hello world" in Python
@@ -32,8 +31,7 @@ Name|Description| # |Package|Data|Supplier|
 <a href="https://vimeo.com/1042637566" title="Control+Click to watch in new tab"><img src="../../../../boxes/python/_resources/lessons/thumbnails/Virtual-Environments.gif" alt="Virtual Environments" width="480"/></a>
 </p>
 
-> [!NOTE]
-> We will next create a Python **virtual environment** on our NB3 that will isolate the specific Python packages we require for the course from the Python packages used by the Raspberry Pi's operating system.
+**Summary:** We will next create a Python **virtual environment** on our NB3 that will isolate the specific Python packages we require for the course from the Python packages used by the Raspberry Pi's operating system.
 
 
 - **TASK**: Create a "virtual environment" called LBB
@@ -66,8 +64,7 @@ source ${HOME}/.bashrc
 
 # Projects
 ### NB3 : Playing With Python
-> [!NOTE]
-> Let's see what Python can do...and get used to what it "feels like" to do stuff with Python.
+**Summary:** Let's see what Python can do...and get used to what it "feels like" to do stuff with Python.
 
 
 - **TASK**: Let's make some fun things using Python

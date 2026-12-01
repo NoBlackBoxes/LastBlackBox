@@ -20,8 +20,7 @@ Stereo Plug Terminal|3.5 mm plug to screw terminal|2|Auxiliary|[-D-](/boxes/magn
 <a href="https://vimeo.com/1031272573" title="Control+Click to watch in new tab"><img src="../../../../boxes/magnets/_resources/lessons/thumbnails/Ferromagnetism.gif" alt="Ferromagnetism" width="480"/></a>
 </p>
 
-> [!NOTE]
-> A mysterious force found in certain types of "magical" materials, ferromagnetism was known about and used for thousands of years, but it was only understood quite recently.
+**Summary:** A mysterious force found in certain types of "magical" materials, ferromagnetism was known about and used for thousands of years, but it was only understood quite recently.
 
 
 #### Watch this video: [Electromagnets](https://vimeo.com/1031275874)
@@ -29,8 +28,7 @@ Stereo Plug Terminal|3.5 mm plug to screw terminal|2|Auxiliary|[-D-](/boxes/magn
 <a href="https://vimeo.com/1031275874" title="Control+Click to watch in new tab"><img src="../../../../boxes/magnets/_resources/lessons/thumbnails/Electromagnets.gif" alt="Electromagnets" width="480"/></a>
 </p>
 
-> [!NOTE]
-> When electrons move they create a (weak) magnetic field. With clever geometry we can make this field much, much stronger.
+**Summary:** When electrons move they create a (weak) magnetic field. With clever geometry we can make this field much, much stronger.
 
 
 #### Watch this video: [Induction](https://vimeo.com/1031538232)
@@ -38,8 +36,7 @@ Stereo Plug Terminal|3.5 mm plug to screw terminal|2|Auxiliary|[-D-](/boxes/magn
 <a href="https://vimeo.com/1031538232" title="Control+Click to watch in new tab"><img src="../../../../boxes/magnets/_resources/lessons/thumbnails/Induction.gif" alt="Induction" width="480"/></a>
 </p>
 
-> [!NOTE]
-> A *changing* magnetic field **induces** an electromotive force on charged particles (and current in a complete conducting circuit). This electromagnetic induction is key to building time-dependent electronic circuits (such as filters) and generating the electricity we use in our homes.
+**Summary:** A *changing* magnetic field **induces** an electromotive force on charged particles (and current in a complete conducting circuit). This electromagnetic induction is key to building time-dependent electronic circuits (such as filters) and generating the electricity we use in our homes.
 
 
 
@@ -49,7 +46,6 @@ Stereo Plug Terminal|3.5 mm plug to screw terminal|2|Auxiliary|[-D-](/boxes/magn
 <a href="https://vimeo.com/1031277112" title="Control+Click to watch in new tab"><img src="../../../../boxes/magnets/_resources/lessons/thumbnails/NB3_Building-a-Speaker.gif" alt="NB3 : Building a Speaker" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Oscillating current in a coil creates a dynamic magnetic field. Let's turn these oscillations into sound.
+**Summary:** Oscillating current in a coil creates a dynamic magnetic field. Let's turn these oscillations into sound.
 
 

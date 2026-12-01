@@ -18,8 +18,7 @@ Piezo|Piezo element|1|Passive Electronics|[-D-](/boxes/sensors/_resources/datash
 <a href="https://vimeo.com/1031477896" title="Control+Click to watch in new tab"><img src="../../boxes/sensors/_resources/lessons/thumbnails/Transducers.gif" alt="Transducers" width="480"/></a>
 </p>
 
-> [!NOTE]
-> A sensor converts (transduces) a physical quantity (light, heat, pressure, etc.) into an electrical signal (voltage, current, or resistance).
+**Summary:** A sensor converts (transduces) a physical quantity (light, heat, pressure, etc.) into an electrical signal (voltage, current, or resistance).
 
 
 
@@ -29,8 +28,7 @@ Piezo|Piezo element|1|Passive Electronics|[-D-](/boxes/sensors/_resources/datash
 <a href="https://vimeo.com/1031479533" title="Control+Click to watch in new tab"><img src="../../boxes/sensors/_resources/lessons/thumbnails/NB3_Building-a-Light-Sensor.gif" alt="NB3 : Building a Light Sensor" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Your NB3 will use LDRs to convert light into voltage. Here you will build and test this light sensing circuit.
+**Summary:** Your NB3 will use LDRs to convert light into voltage. Here you will build and test this light sensing circuit.
 
 
 - **TASK**: Build a light sensor
@@ -41,7 +39,6 @@ Piezo|Piezo element|1|Passive Electronics|[-D-](/boxes/sensors/_resources/datash
 > Your multimeter should measure a change in voltage as you cover your LDR or shine light on it. The voltage will either increase with more light or decrease, depending on whether your LDR is the first or second resistor in the voltage divider circuit.
 
 ### NB3 : Sensory Systems
-> [!NOTE]
-> What your NB3 "knows" about the world is up to you! Want touch sensitivity? temperature? You can add whatever you (and your robot) might like/need.
+**Summary:** What your NB3 "knows" about the world is up to you! Want touch sensitivity? temperature? You can add whatever you (and your robot) might like/need.
 
 

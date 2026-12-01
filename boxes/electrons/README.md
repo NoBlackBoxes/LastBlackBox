@@ -31,8 +31,7 @@ Capacitor (large)|100 uF aluminum electrolytic capacitor|1|Passive Electronics|[
 <a href="https://vimeo.com/1032441712" title="Control+Click to watch in new tab"><img src="../../boxes/electrons/_resources/lessons/thumbnails/Electric-Fields.gif" alt="Electric Fields" width="480"/></a>
 </p>
 
-> [!NOTE]
-> A very useful, and quite simple, depiction of the lines of force surrounding charged particles.
+**Summary:** A very useful, and quite simple, depiction of the lines of force surrounding charged particles.
 
 
 - Draw the electric field around a negative charge and positive charge separated by a small distance. Use the following image as a starting point.
@@ -42,8 +41,7 @@ Capacitor (large)|100 uF aluminum electrolytic capacitor|1|Passive Electronics|[
 <a href="https://vimeo.com/1000730032" title="Control+Click to watch in new tab"><img src="../../boxes/electrons/_resources/lessons/thumbnails/Voltage.gif" alt="Voltage" width="480"/></a>
 </p>
 
-> [!NOTE]
-> When there is more negative or positive charge in one location vs. another there is a *potential difference* between these locations. This *potential difference* is called a **voltage** and it creates a pressure that pushes electrons from the location with more negative charge to the location with less.
+**Summary:** When there is more negative or positive charge in one location vs. another there is a *potential difference* between these locations. This *potential difference* is called a **voltage** and it creates a pressure that pushes electrons from the location with more negative charge to the location with less.
 
 
 #### Watch this video: [Conductors](https://vimeo.com/1029337222)
@@ -51,8 +49,7 @@ Capacitor (large)|100 uF aluminum electrolytic capacitor|1|Passive Electronics|[
 <a href="https://vimeo.com/1029337222" title="Control+Click to watch in new tab"><img src="../../boxes/electrons/_resources/lessons/thumbnails/Conductors.gif" alt="Conductors" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Some materials have electrons in their outer orbitals that are happy to jump between neighboring atomic nuclei (of the same element). These electrons are "free" to move around the material. If we place such a material between two locations with a *potential difference* (voltage), then electrons will flow from the **(-)** location to the **(+)** location; the material will **conduct** electricity.
+**Summary:** Some materials have electrons in their outer orbitals that are happy to jump between neighboring atomic nuclei (of the same element). These electrons are "free" to move around the material. If we place such a material between two locations with a *potential difference* (voltage), then electrons will flow from the **(-)** location to the **(+)** location; the material will **conduct** electricity.
 
 
 #### Watch this video: [Batteries](https://vimeo.com/1029278169)
@@ -60,8 +57,7 @@ Capacitor (large)|100 uF aluminum electrolytic capacitor|1|Passive Electronics|[
 <a href="https://vimeo.com/1029278169" title="Control+Click to watch in new tab"><img src="../../boxes/electrons/_resources/lessons/thumbnails/Batteries.gif" alt="Batteries" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Generating a stable voltage requires a renewable source of electrons to maintain a *potential difference*. We can accomplish this with a (redox) chemical reaction inside the wonderfully useful device that we call a **battery**.
+**Summary:** Generating a stable voltage requires a renewable source of electrons to maintain a *potential difference*. We can accomplish this with a (redox) chemical reaction inside the wonderfully useful device that we call a **battery**.
 
 
 - **TASK**: Measure the voltage of a AA battery using your multimeter.
@@ -83,13 +79,11 @@ Capacitor (large)|100 uF aluminum electrolytic capacitor|1|Passive Electronics|[
 <a href="https://vimeo.com/1027764019" title="Control+Click to watch in new tab"><img src="../../boxes/electrons/_resources/lessons/thumbnails/NB3_Multimeter-Basics.gif" alt="NB3 : Multimeter Basics" width="480"/></a>
 </p>
 
-> [!NOTE]
-> An overview of digital multimeters for beginners. What can it measure? What features do you need to complete the course?
+**Summary:** An overview of digital multimeters for beginners. What can it measure? What features do you need to complete the course?
 
 
 ### NB3 : How Do Multimeters Work
-> [!NOTE]
-> Learn how multimeters actually work
+**Summary:** Learn how multimeters actually work
 
 
 #### Watch this video: [NB3 : Measuring Voltage](https://vimeo.com/1027762531)
@@ -97,8 +91,7 @@ Capacitor (large)|100 uF aluminum electrolytic capacitor|1|Passive Electronics|[
 <a href="https://vimeo.com/1027762531" title="Control+Click to watch in new tab"><img src="../../boxes/electrons/_resources/lessons/thumbnails/NB3_Measuring-Voltage.gif" alt="NB3 : Measuring Voltage" width="480"/></a>
 </p>
 
-> [!NOTE]
-> How to measure voltage with a digital multimeter.
+**Summary:** How to measure voltage with a digital multimeter.
 
 
 #### Watch this video: [Current](https://vimeo.com/1029334167/2492ff3542)
@@ -106,8 +99,7 @@ Capacitor (large)|100 uF aluminum electrolytic capacitor|1|Passive Electronics|[
 <a href="https://vimeo.com/1029334167/2492ff3542" title="Control+Click to watch in new tab"><img src="../../boxes/electrons/_resources/lessons/thumbnails/Current.gif" alt="Current" width="480"/></a>
 </p>
 
-> [!NOTE]
-> The rate at which electrons flow, measured as *#charges / second*, is called **current**. We use the unit *Amps* (A) and the circuit symbol **I**.
+**Summary:** The rate at which electrons flow, measured as *#charges / second*, is called **current**. We use the unit *Amps* (A) and the circuit symbol **I**.
 
 
 #### Watch this video: [Resistors](https://vimeo.com/1029696806)
@@ -115,8 +107,7 @@ Capacitor (large)|100 uF aluminum electrolytic capacitor|1|Passive Electronics|[
 <a href="https://vimeo.com/1029696806" title="Control+Click to watch in new tab"><img src="../../boxes/electrons/_resources/lessons/thumbnails/Resistors.gif" alt="Resistors" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Many materials hold onto their outer electrons and resist their movement. We can create mixtures of these "resisting" materials and better "conducting" materials, often in the form of ceramics, to create **resistors** with a range of different *resistance* values, which we measure in Ohms (&Omega;).
+**Summary:** Many materials hold onto their outer electrons and resist their movement. We can create mixtures of these "resisting" materials and better "conducting" materials, often in the form of ceramics, to create **resistors** with a range of different *resistance* values, which we measure in Ohms (&Omega;).
 
 
 - **TASK**: Measure the resistance of your resistors.
@@ -130,8 +121,7 @@ Capacitor (large)|100 uF aluminum electrolytic capacitor|1|Passive Electronics|[
 <a href="https://vimeo.com/1027761453" title="Control+Click to watch in new tab"><img src="../../boxes/electrons/_resources/lessons/thumbnails/NB3_Measuring-Resistance.gif" alt="NB3 : Measuring Resistance" width="480"/></a>
 </p>
 
-> [!NOTE]
-> How to measure resistance with a digital multimeter.
+**Summary:** How to measure resistance with a digital multimeter.
 
 
 #### Watch this video: [NB3 : Measuring Current](https://vimeo.com/1027757287)
@@ -139,8 +129,7 @@ Capacitor (large)|100 uF aluminum electrolytic capacitor|1|Passive Electronics|[
 <a href="https://vimeo.com/1027757287" title="Control+Click to watch in new tab"><img src="../../boxes/electrons/_resources/lessons/thumbnails/NB3_Measuring-Current.gif" alt="NB3 : Measuring Current" width="480"/></a>
 </p>
 
-> [!NOTE]
-> How to measure current with a digital multimeter.
+**Summary:** How to measure current with a digital multimeter.
 
 
 #### Watch this video: [NB3 : Body](https://vimeo.com/1030776673)
@@ -148,8 +137,7 @@ Capacitor (large)|100 uF aluminum electrolytic capacitor|1|Passive Electronics|[
 <a href="https://vimeo.com/1030776673" title="Control+Click to watch in new tab"><img src="../../boxes/electrons/_resources/lessons/thumbnails/NB3_Body.gif" alt="NB3 : Body" width="480"/></a>
 </p>
 
-> [!NOTE]
-> We will now start measuring and manipulating electricity, but first we will assemble a "prototyping platform" that also happens to be the **body** of your robot (NB3).
+**Summary:** We will now start measuring and manipulating electricity, but first we will assemble a "prototyping platform" that also happens to be the **body** of your robot (NB3).
 
 
 - **TASK**: Assemble the robot body (prototyping base board).
@@ -163,8 +151,7 @@ Capacitor (large)|100 uF aluminum electrolytic capacitor|1|Passive Electronics|[
 <a href="https://vimeo.com/1030783826" title="Control+Click to watch in new tab"><img src="../../boxes/electrons/_resources/lessons/thumbnails/NB3_Building-Circuits.gif" alt="NB3 : Building Circuits" width="480"/></a>
 </p>
 
-> [!NOTE]
-> With a voltage source (battery) and resistors, then we can start building "circuits" - complete paths of conduction that allow current to flow from a location with *less* electrons **(+)** to a location with *more* electrons **(-)**.
+**Summary:** With a voltage source (battery) and resistors, then we can start building "circuits" - complete paths of conduction that allow current to flow from a location with *less* electrons **(+)** to a location with *more* electrons **(-)**.
 
 
 - *Note*: This is *weird*. Electrons are the things moving. Shouldn't we say that current "flows" from the **(-)** area to the **(+)** area? Unfortunately, current was described before anyone knew about electrons and we are stuck with the following awkward convention: **Current is defined to flow from (+) to (-)**...even though we now know that electrons are moving the opposite direction.
@@ -181,8 +168,7 @@ Capacitor (large)|100 uF aluminum electrolytic capacitor|1|Passive Electronics|[
 <a href="https://vimeo.com/1029695302" title="Control+Click to watch in new tab"><img src="../../boxes/electrons/_resources/lessons/thumbnails/Ohms-Law.gif" alt="Ohm's Law" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Ohm's Law describes the relationship between Voltage, Current, and Resistance. It is not complicated, but it is very useful.
+**Summary:** Ohm's Law describes the relationship between Voltage, Current, and Resistance. It is not complicated, but it is very useful.
 
 
 - **TASK**: Does Ohm's Law hold? You know the voltage of the batteries (V) and the resistance of the resistor (R). Measure the current flowing (I) for different resistors and confirm that V = I*R.
@@ -195,8 +181,7 @@ Capacitor (large)|100 uF aluminum electrolytic capacitor|1|Passive Electronics|[
 <a href="https://vimeo.com/1030787469" title="Control+Click to watch in new tab"><img src="../../boxes/electrons/_resources/lessons/thumbnails/Voltage-Dividers.gif" alt="Voltage Dividers" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Controlling the level of voltage at different places in a circuit is critical to designing electronic devices.
+**Summary:** Controlling the level of voltage at different places in a circuit is critical to designing electronic devices.
 
 
 - **TASK**: Build a voltage divider using two resistors of the same value. Measure the intermediate voltage (between the resistors).
@@ -215,8 +200,7 @@ Capacitor (large)|100 uF aluminum electrolytic capacitor|1|Passive Electronics|[
 <a href="https://vimeo.com/1030790826" title="Control+Click to watch in new tab"><img src="../../boxes/electrons/_resources/lessons/thumbnails/NB3_Building-Voltage-Dividers.gif" alt="NB3 : Building Voltage Dividers" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Step-by-step guide to building and testing voltage dividers with discrete resistors and a potentiometer.
+**Summary:** Step-by-step guide to building and testing voltage dividers with discrete resistors and a potentiometer.
 
 
 #### Watch this video: [Power](https://vimeo.com/1029693122)
@@ -224,8 +208,7 @@ Capacitor (large)|100 uF aluminum electrolytic capacitor|1|Passive Electronics|[
 <a href="https://vimeo.com/1029693122" title="Control+Click to watch in new tab"><img src="../../boxes/electrons/_resources/lessons/thumbnails/Power.gif" alt="Power" width="480"/></a>
 </p>
 
-> [!NOTE]
-> When electrons move through a circuit, they deliver power (some amount of energy in some amount of time). This power can be used to do useful things: make a motor move, light a lamp, or generate heat. If we deliver too little power, then our electronic device may not work as designed. If we deliver too much, then it may never work again. We measure power in Watts.
+**Summary:** When electrons move through a circuit, they deliver power (some amount of energy in some amount of time). This power can be used to do useful things: make a motor move, light a lamp, or generate heat. If we deliver too little power, then our electronic device may not work as designed. If we deliver too much, then it may never work again. We measure power in Watts.
 
 
 #### Watch this video: [Capacitors](https://vimeo.com/1035298931)
@@ -233,15 +216,13 @@ Capacitor (large)|100 uF aluminum electrolytic capacitor|1|Passive Electronics|[
 <a href="https://vimeo.com/1035298931" title="Control+Click to watch in new tab"><img src="../../boxes/electrons/_resources/lessons/thumbnails/Capacitors.gif" alt="Capacitors" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Two conductors separated by an insulator (but in close proximity) can interact through the electric field. If we put an external voltage across these conductors, then they will gradually accumulate charge until their own voltage matches the external potential. We say that these devices have an intrinsic capacity for storing charge and we call them **capacitors**.
+**Summary:** Two conductors separated by an insulator (but in close proximity) can interact through the electric field. If we put an external voltage across these conductors, then they will gradually accumulate charge until their own voltage matches the external potential. We say that these devices have an intrinsic capacity for storing charge and we call them **capacitors**.
 
 
 
 # Projects
 ### NB3 : Designing PCBs With KiCAD
-> [!NOTE]
-> What is KiCAD and how can we use it to design (and manufacture) PCBs?
+**Summary:** What is KiCAD and how can we use it to design (and manufacture) PCBs?
 
 
 #### Watch this video: [NB3 : Building a Battery](https://vimeo.com/1029280971)
@@ -249,8 +230,7 @@ Capacitor (large)|100 uF aluminum electrolytic capacitor|1|Passive Electronics|[
 <a href="https://vimeo.com/1029280971" title="Control+Click to watch in new tab"><img src="../../boxes/electrons/_resources/lessons/thumbnails/NB3_Building-a-Battery.gif" alt="NB3 : Building a Battery" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Let's build a version of the *first* battery, and use it to power an LED.
+**Summary:** Let's build a version of the *first* battery, and use it to power an LED.
 
 
 - **TASK**: Build a simple battery

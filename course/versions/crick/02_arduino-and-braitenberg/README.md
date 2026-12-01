@@ -25,8 +25,7 @@ Spacer|NB3 spacer 3 mm spacer for mounting ball caster|5|Acrylic Mounts|[-D-](/b
 <a href="https://vimeo.com/1033231995" title="Control+Click to watch in new tab"><img src="../../../../boxes/logic/_resources/lessons/thumbnails/Logic-Gates.gif" alt="Logic Gates" width="480"/></a>
 </p>
 
-> [!NOTE]
-> The essential elements of computation (NOT, AND, OR, XOR, etc.) can be built from straight forward combinations of MOSFETs.
+**Summary:** The essential elements of computation (NOT, AND, OR, XOR, etc.) can be built from straight forward combinations of MOSFETs.
 
 - Design an XOR gate
 - Build an addition circuit (2-bit adder)
@@ -37,8 +36,7 @@ Spacer|NB3 spacer 3 mm spacer for mounting ball caster|5|Acrylic Mounts|[-D-](/b
 <a href="https://vimeo.com/1033230293" title="Control+Click to watch in new tab"><img src="../../../../boxes/memory/_resources/lessons/thumbnails/Flash-Memory.gif" alt="Flash Memory" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Storing much of your data requires *quantum mechanics*.
+**Summary:** Storing much of your data requires *quantum mechanics*.
 
 
 #### Watch this video: [Architecture](https://vimeo.com/1033601146)
@@ -46,8 +44,7 @@ Spacer|NB3 spacer 3 mm spacer for mounting ball caster|5|Acrylic Mounts|[-D-](/b
 <a href="https://vimeo.com/1033601146" title="Control+Click to watch in new tab"><img src="../../../../boxes/computers/_resources/lessons/thumbnails/Architecture.gif" alt="Architecture" width="480"/></a>
 </p>
 
-> [!NOTE]
-> The basic building blocks of a computer (memory, ALU, clock, bus, and IO) have a standard arrangement (architecture) in modern systems.
+**Summary:** The basic building blocks of a computer (memory, ALU, clock, bus, and IO) have a standard arrangement (architecture) in modern systems.
 
 
 #### Watch this video: [NB3 : Hindbrain](https://vimeo.com/1033609727)
@@ -55,8 +52,7 @@ Spacer|NB3 spacer 3 mm spacer for mounting ball caster|5|Acrylic Mounts|[-D-](/b
 <a href="https://vimeo.com/1033609727" title="Control+Click to watch in new tab"><img src="../../../../boxes/computers/_resources/lessons/thumbnails/NB3_Hindbrain.gif" alt="NB3 : Hindbrain" width="480"/></a>
 </p>
 
-> [!NOTE]
-> We will now add a *computer* to our robot. We be using a simple microcontroller as our NB3's hindbrain. It will be responsible for controlling the "muscles" (motors) in response to commands from another (larger) computer that we will be adding later to the NB3's midbrain.
+**Summary:** We will now add a *computer* to our robot. We be using a simple microcontroller as our NB3's hindbrain. It will be responsible for controlling the "muscles" (motors) in response to commands from another (larger) computer that we will be adding later to the NB3's midbrain.
 
 
 - **TASK**: Mount and power your Arduino-based hindbrain (connect the mini-USB cable)
@@ -80,8 +76,7 @@ Spacer|NB3 spacer 3 mm spacer for mounting ball caster|5|Acrylic Mounts|[-D-](/b
 <a href="https://vimeo.com/1033810807" title="Control+Click to watch in new tab"><img src="../../../../boxes/computers/_resources/lessons/thumbnails/NB3_Programming-Arduino.gif" alt="NB3 : Programming Arduino" width="480"/></a>
 </p>
 
-> [!NOTE]
-> An introduction to programming an Arduino microcontroller.
+**Summary:** An introduction to programming an Arduino microcontroller.
 
 
 - You will now write programs that interact with the input and output pins of your Arduino. This "pin diagram" will help you find the correct locations. ***The Arduino on your NB3 is mounted "upside down" relative to this diagram...adjust accordingly!***
@@ -222,8 +217,7 @@ void loop() {
 <a href="https://vimeo.com/1033226788" title="Control+Click to watch in new tab"><img src="../../../../boxes/data/_resources/lessons/thumbnails/Binary-Numbers.gif" alt="Binary Numbers" width="480"/></a>
 </p>
 
-> [!NOTE]
-> All you need is 0 and 1. Here we will learn how to represent *anything* in binary.
+**Summary:** All you need is 0 and 1. Here we will learn how to represent *anything* in binary.
 
 
 - Write your name in binary (using the ASCII table) in either Hex or Decimal notation.
@@ -233,8 +227,7 @@ void loop() {
 <a href="https://vimeo.com/1033223967" title="Control+Click to watch in new tab"><img src="../../../../boxes/data/_resources/lessons/thumbnails/Analog-to-Digital-Converters.gif" alt="Analog to Digital Converters" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Moving signals from the analog world to the digital world requires converting a continuous voltage into discrete binary values. We can accomplish this with an analog to digital converter, or **ADC**, and here we learn how they work.
+**Summary:** Moving signals from the analog world to the digital world requires converting a continuous voltage into discrete binary values. We can accomplish this with an analog to digital converter, or **ADC**, and here we learn how they work.
 
 
 - Build the input stage for a 2-bit ADC using the LM339/LM2901 comparator and a resistor ladder.
@@ -244,8 +237,7 @@ void loop() {
 <a href="https://vimeo.com/1033896646" title="Control+Click to watch in new tab"><img src="../../../../boxes/computers/_resources/lessons/thumbnails/NB3_Building-a-Theremin.gif" alt="NB3 : Building a Theremin" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Building a light-to-sound feedback loop musical instrument (theremin) using an Arduino, an LDR, and a Piezo buzzer.
+**Summary:** Building a light-to-sound feedback loop musical instrument (theremin) using an Arduino, an LDR, and a Piezo buzzer.
 
 
 - **TASK**: Build a Theremin
@@ -270,8 +262,7 @@ void loop() {
 <a href="https://vimeo.com/1033905955" title="Control+Click to watch in new tab"><img src="../../../../boxes/control/_resources/lessons/thumbnails/PWM.gif" alt="PWM" width="480"/></a>
 </p>
 
-> [!NOTE]
-> We can control a "continuous" range of outputs with a binary digital signal (only 0s and 1s) by switching the output **ON** and **OFF** very quickly. Our "continuous" output is then the average of the percentage of time spent **ON** vs **OFF**. We cal this percentage the "duty cycle", and we call this output control method *pulse width modulation* or **PWM**.
+**Summary:** We can control a "continuous" range of outputs with a binary digital signal (only 0s and 1s) by switching the output **ON** and **OFF** very quickly. Our "continuous" output is then the average of the percentage of time spent **ON** vs **OFF**. We cal this percentage the "duty cycle", and we call this output control method *pulse width modulation* or **PWM**.
 
 
 #### Watch this video: [Servo Loops](https://vimeo.com/1033963709)
@@ -279,8 +270,7 @@ void loop() {
 <a href="https://vimeo.com/1033963709" title="Control+Click to watch in new tab"><img src="../../../../boxes/control/_resources/lessons/thumbnails/Servo-Loops.gif" alt="Servo Loops" width="480"/></a>
 </p>
 
-> [!NOTE]
-> A servo loop connects feedback from a sensor to the control signals sent to a motor.
+**Summary:** A servo loop connects feedback from a sensor to the control signals sent to a motor.
 
 
 #### Watch this video: [NB3 : Muscles (Servos)](https://vimeo.com/1034800702)
@@ -288,8 +278,7 @@ void loop() {
 <a href="https://vimeo.com/1034800702" title="Control+Click to watch in new tab"><img src="../../../../boxes/robotics/_resources/lessons/thumbnails/NB3_Muscles-Servos.gif" alt="NB3 : Muscles (Servos)" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Let's build your robot's movement system (using servo motors).
+**Summary:** Let's build your robot's movement system (using servo motors).
 
 
 - **TASK**: Mount the servo motors and wheels to your NB3.
@@ -344,8 +333,7 @@ void loop() {
 <a href="https://vimeo.com/1034797327" title="Control+Click to watch in new tab"><img src="../../../../boxes/robotics/_resources/lessons/thumbnails/NB3_Ball-Caster.gif" alt="NB3 : Ball Caster" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Let's add a front wheel (ball caster) to keep your NB3 from dragging its face on the ground.
+**Summary:** Let's add a front wheel (ball caster) to keep your NB3 from dragging its face on the ground.
 
 
 - **TASK**: Mount caster (ball bearing) to the front of your NB3.
@@ -360,8 +348,7 @@ void loop() {
 <a href="https://vimeo.com/1034798460" title="Control+Click to watch in new tab"><img src="../../../../boxes/robotics/_resources/lessons/thumbnails/NB3_Build-a-Braitenberg-Vehicle.gif" alt="NB3 : Build a Braitenberg Vehicle" width="480"/></a>
 </p>
 
-> [!NOTE]
-> Here we create the first Braitenberg Vehicle, a simple sensory-motor feedback loop connecting two light sensors to the motion of two wheels.
+**Summary:** Here we create the first Braitenberg Vehicle, a simple sensory-motor feedback loop connecting two light sensors to the motion of two wheels.
 
 
 - A Braitenberg Vehicle can show complex behaviour, appearing to seek out light and avoid shadows, but the underlying control circuit is extremely simple.
