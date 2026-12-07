@@ -6,5 +6,7 @@ Uses the "sshkeyboard" python library to monitor key presses (and when you *hold
 You just install the "sshkeyboard" library
 
 ```bash
-pip3 install sshkeyboard
+sudo pip3 install --break-system-packages sshkeyboard
 ```
+
+**Note**: Recent versions of Raspberry Pi OS (and Debian 12 onwards) mark the system Python as *externally managed*, so a plain `pip3 install` is refused with an `externally-managed-environment` error. The `--break-system-packages` flag tells pip that you really do want to add the package to the system Python, which is the interpreter this script uses. The PySerial library that the script also needs is already installed on your NB3.

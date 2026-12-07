@@ -18,7 +18,7 @@ Let's remotely control our NB3 using a simple text-based user interface (TUI). W
   - Arduino example code to respond to a single serial command with LED: [arduino serial server](/boxes/networks/serial_protocol/arduino/serial_server/serial_server.ino)
 
 - Python example code that combines keypress detection and serial command writing: [python kerial](/boxes/networks/remote-NB3/python/kerial/kerial.py)
-  - Arduino example code to respond to a multiple serial command with different servo movements: [arduino serial controller](/boxes/networks/remote-NB3/arduino/serial_controller/serial_controller.ino)
+  - Arduino example code to respond to a multiple serial command with different servo movements: [arduino hindbrain serial](/boxes/networks/remote-NB3/arduino/hindbrain-serial/hindbrain-serial.ino)
 
 - Python example code that combines keypress detection (using a more capable library, **sshkeyboard**, that also detects when a key is held down) and serial command writing: [python drive](/boxes/networks/remote-NB3/python/drive/drive.py)
 

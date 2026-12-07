@@ -135,77 +135,69 @@ We will be editing the **mydrive.py** we just created. We will try to make the N
 Find this section of code in the **mydrive.py** file.
 
 ```python
-    # Stopped?
+    # Driving (arrow keys): only start a new movement once the last one stopped
     if not moving:
-        # Forward?
+        # Forward? (left wheel > 90, right wheel < 90 - see note above)
         if key == "up":
-            print("Forward")
-            ser.write(b'f')
+            print("\rForward (press 'q' to quit)    ", end="", flush=True)
+            set_wheels(LEFT_FORWARD, RIGHT_FORWARD)
             moving = True
-            time.sleep(0.05)
-        # Backward?
+        # Backward? (left wheel < 90, right wheel > 90)
         if key == "down":
-            print("Backward")
-            ser.write(b'b')
+            print("\rBackward (press 'q' to quit)   ", end="", flush=True)
+            set_wheels(MIN_ANGLE, MAX_ANGLE)
             moving = True
-            time.sleep(0.05)
-        # Left?
+        # Left? (left wheel backwards, right wheel forwards)
         if key == "left":
-            print("Left")
-            ser.write(b'l')
+            print("\rLeft (press 'q' to quit)       ", end="", flush=True)
+            set_wheels(MIN_ANGLE, MIN_ANGLE)
             moving = True
-            time.sleep(0.05)
-        # Right?
+        # Right? (left wheel forwards, right wheel backwards)
         if key == "right":
-            print("Right")
-            ser.write(b'r')
+            print("\rRight (press 'q' to quit)      ", end="", flush=True)
+            set_wheels(MAX_ANGLE, MAX_ANGLE)
             moving = True
-            time.sleep(0.05)
     return True
 ```
 
 This code is where (if the NB3 is not moving) we respond to keys pressed by sending serial commands to the Arduino. Let's add a new piece of code to respond to a new key press, ("d"). Change this code section to look like the following (you can cut paste the whole section, or just the new part...but make sure you keep the indentation the same because Python really cares about indentation!)
 
 ```python
-    # Stopped?
+    # Driving (arrow keys): only start a new movement once the last one stopped
     if not moving:
-        # Forward?
+        # Forward? (left wheel > 90, right wheel < 90 - see note above)
         if key == "up":
-            print("Forward")
-            ser.write(b'f')
+            print("\rForward (press 'q' to quit)    ", end="", flush=True)
+            set_wheels(LEFT_FORWARD, RIGHT_FORWARD)
             moving = True
-            time.sleep(0.05)
-        # Backward?
+        # Backward? (left wheel < 90, right wheel > 90)
         if key == "down":
-            print("Backward")
-            ser.write(b'b')
+            print("\rBackward (press 'q' to quit)   ", end="", flush=True)
+            set_wheels(MIN_ANGLE, MAX_ANGLE)
             moving = True
-            time.sleep(0.05)
-        # Left?
+        # Left? (left wheel backwards, right wheel forwards)
         if key == "left":
-            print("Left")
-            ser.write(b'l')
+            print("\rLeft (press 'q' to quit)       ", end="", flush=True)
+            set_wheels(MIN_ANGLE, MIN_ANGLE)
             moving = True
-            time.sleep(0.05)
-        # Right?
+        # Right? (left wheel forwards, right wheel backwards)
         if key == "right":
-            print("Right")
-            ser.write(b'r')
+            print("\rRight (press 'q' to quit)      ", end="", flush=True)
+            set_wheels(MAX_ANGLE, MAX_ANGLE)
             moving = True
-            time.sleep(0.05)
         # Dance?
         if key == "d":
             moving = True
             print("Dancing...")
-            ser.write(b'r')   # Go right
-            time.sleep(0.5)   # Wait 0.5 seconds
-            ser.write(b'f')   # Go forward
-            time.sleep(0.25)  # Wait 0.25 seconds
-            ser.write(b'l')   # Go left
-            time.sleep(0.5)   # Wait 0.5 seconds
-            ser.write(b'b')   # Go backward
-            time.sleep(0.25)  # Wait 0.25 seconds
-            ser.write(b'x')   # Stop
+            set_wheels(MAX_ANGLE, MAX_ANGLE)          # turn right
+            time.sleep(0.5)                           # wait 0.5 seconds
+            set_wheels(LEFT_FORWARD, RIGHT_FORWARD)   # go forward
+            time.sleep(0.25)                          # wait 0.25 seconds
+            set_wheels(MIN_ANGLE, MIN_ANGLE)          # turn left
+            time.sleep(0.5)                           # wait 0.5 seconds
+            set_wheels(MIN_ANGLE, MAX_ANGLE)          # go backward
+            time.sleep(0.25)                          # wait 0.25 seconds
+            stop()                                    # stop
             print("...Done")
             moving = False
     return True
