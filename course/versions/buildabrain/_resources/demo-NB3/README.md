@@ -7,11 +7,13 @@ These demos assume you have a complete *hardware* (Hindbrain, Muscles, Power, Mi
 ## Environment
 The NB3's bash shell has a custom "Activate" alias for the LBB Python virtual environment. The environment contains the Python packages and NB3 libraries used by the following demos.
 
-The Python demo aliases below call the environment's Python directly (`.venv`), so they work without activating it first. For manual `python` or `pip` commands, activate the environment:
+Activate it before running any demo. Your prompt should then start with `(LBB)`:
 
 ```bash
 Activate
 ```
+
+The aliases below run `python` from your shell, so they only use the LBB environment while it is active.
 
 ## Aliases
 The following "aliases" are stored in the student user's *.bashrc* file. They all run python scripts that are stored throughout the LBB repository. These aliases can be run from anywhere.

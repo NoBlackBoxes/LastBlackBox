@@ -119,4 +119,4 @@ python drive.py
 Drive
 ```
 
-The `Drive` alias uses the LBB environment's Python directly, so it also works without activating the environment first.
+The `Drive` alias runs `python` from your shell, so activate the LBB environment before using it.

@@ -46,7 +46,12 @@ Forward (press 'q') to quit
 Stopped (press 'q') to quit
 ```
 
-On the demo NB3 image you can type `Drive` instead. That alias calls the environment's Python directly, so you do not need to activate the environment first.
+On the demo NB3 image you can type `Drive` instead. The alias runs `python` from your shell, so activate the environment first:
+
+```bash
+Activate
+Drive
+```
 
 ## If it does not start
 
