@@ -15,23 +15,31 @@ export LBB="${HOME}/NoBlackBoxes/LastBlackBox"
 
 # LBB Aliases
 # -----------
-alias Activate="source ${LBB}/_tmp/LBB/bin/activate" # Activate LBB python virtual environment
+# Prefer the consolidated .venv; fall back to the legacy _tmp/LBB
+alias Activate='if [ -f "${LBB}/.venv/bin/activate" ]; then source "${LBB}/.venv/bin/activate"; else source "${LBB}/_tmp/LBB/bin/activate"; fi'
 
-# Demo Aliases
-# ------------
+# Demo Python interpreter (prefer .venv, fall back to legacy _tmp/LBB)
+LBB_VENV="${LBB}/.venv"
+if [ ! -x "${LBB_VENV}/bin/python" ]; then
+    LBB_VENV="${LBB}/_tmp/LBB"
+fi
+LBB_PYTHON="${LBB_VENV}/bin/python"
+
+# Demo Aliases (run with the LBB environment's Python; no Activate needed)
+# ------------------------------------------------------------------------
 alias Sync="${LBB}/course/versions/buildabrain/_resources/demo-NB3/sync.sh"
-alias Drive="python ${LBB}/boxes/networks/remote-NB3/python/drive/drive.py"
-alias Stream="python ${LBB}/boxes/vision/stream-NB3/stream.py"
-alias Drone="python ${LBB}/boxes/vision/drone-NB3/drone.py"
-alias Listen="python ${LBB}/boxes/intelligence/NPU/listen-NB3/listen.py"
-alias Look="python ${LBB}/boxes/intelligence/NPU/look-NB3/look.py"
-alias Music="python ${LBB}/boxes/audio/i2s/python/output/play_wav.py ${LBB}/_tmp/sounds/Rose_Mars_APT.wav"
+alias Drive="${LBB_PYTHON} ${LBB}/boxes/networks/remote-NB3/python/drive/drive.py"
+alias Stream="${LBB_PYTHON} ${LBB}/boxes/vision/stream-NB3/stream.py"
+alias Drone="${LBB_PYTHON} ${LBB}/boxes/vision/drone-NB3/drone.py"
+alias Listen="${LBB_PYTHON} ${LBB}/boxes/intelligence/NPU/listen-NB3/listen.py"
+alias Look="${LBB_PYTHON} ${LBB}/boxes/intelligence/NPU/look-NB3/look.py"
+alias Music="${LBB_PYTHON} ${LBB}/boxes/audio/i2s/python/output/play_wav.py ${LBB}/_tmp/sounds/Rose_Mars_APT.wav"
 
 # Student Aliases
 # ---------------
-alias MyDrone="python ${LBB}/boxes/vision/drone-NB3/my_drone.py"
-alias MyListen="python ${LBB}/boxes/intelligence/NPU/listen-NB3/my_listen.py"
-alias MyLook="python ${LBB}/boxes/intelligence/NPU/look-NB3/my_look.py"
+alias MyDrone="${LBB_PYTHON} ${LBB}/boxes/vision/drone-NB3/my_drone.py"
+alias MyListen="${LBB_PYTHON} ${LBB}/boxes/intelligence/NPU/listen-NB3/my_listen.py"
+alias MyLook="${LBB_PYTHON} ${LBB}/boxes/intelligence/NPU/look-NB3/my_look.py"
 
 # Cosmetics
 # ---------

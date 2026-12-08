@@ -25,7 +25,8 @@ export LBB="${HOME}/NoBlackBoxes/LastBlackBox"
 
 # LBB Aliases
 # -----------
-alias Activate="source ${LBB}/_tmp/LBB/bin/activate" # Activate LBB python virtual environment
+# Prefer the consolidated .venv; fall back to the legacy _tmp/LBB
+alias Activate='if [ -f "${LBB}/.venv/bin/activate" ]; then source "${LBB}/.venv/bin/activate"; else source "${LBB}/_tmp/LBB/bin/activate"; fi'
 
 # Cosmetics
 # ---------
@@ -40,3 +41,5 @@ cd ${HOME}/NoBlackBoxes/LastBlackBox/boxes/linux/shell
 cp .bashrc ${HOME}/.
 source ${HOME}/.bashrc
 ```
+
+The `Activate` alias uses `.venv` when present and falls back to the legacy `_tmp/LBB`, so existing NB3 images keep working.

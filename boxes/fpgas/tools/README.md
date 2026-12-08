@@ -3,13 +3,14 @@ Installing tools to synthesize and upload to an FPGA
 
 ## Create/activate python virtual environment
 ```bash
-export NBB_ROOT=$HOME/NoBlackBoxes/
-cd $NBB_ROOT/tools/environments
-python -m venv nbb-python
-source nbb-python/bin/activate
+export NBB_ROOT=$HOME/NoBlackBoxes
+cd $NBB_ROOT/LastBlackBox/boxes/fpgas/tools
+python -m venv .venv
+source .venv/bin/activate
 
-export NBB_ROOT=$HOME/NoBlackBoxes/
-source $NBB_ROOT/tools/environments/nbb-python/bin/activate
+# Later, in a new shell:
+export NBB_ROOT=$HOME/NoBlackBoxes
+source $NBB_ROOT/LastBlackBox/boxes/fpgas/tools/.venv/bin/activate
 
 ```
 

@@ -5,13 +5,14 @@ Keyword detection using PyTorch.
 This is best done on your PC (not your NB3). We will use the extra power of your PC to train the network.
 
 ```bash
-# Create a temporary folder for tools and data
-mkdir _tmp
-cd _tmp
+# Set the LBB repository and project paths
+LBB="$HOME/NoBlackBoxes/LastBlackBox"
+PROJECT="${LBB}/boxes/intelligence/pytorch/keyword_spotter"
+cd "${PROJECT}"
 
-# Create and activate an "AI" virtual environment
-python -m venv AI
-source ./AI/bin/activate
+# Create and activate the project's virtual environment
+python -m venv .venv
+source .venv/bin/activate
 
 # Install required Python packages
 pip install numpy scipy matplotlib scikit-learn pyaudio torch torchsummary ptflops
@@ -21,17 +22,16 @@ pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install numpy scipy matplotlib scikit-learn pyaudio torchsummary ptflops
 
 # Add library paths to virtual environment
-LBB="$HOME/NoBlackBoxes/LastBlackBox"
-PROJECT="${LBB}/boxes/intelligence/pytorch/keyword_spotter"
 PYTHON_VERSION=$(python -c 'import sys; print(".".join(map(str, sys.version_info[:2])))')
-echo "${LBB}/libs" > "${PROJECT}/_tmp/AI/lib/python${PYTHON_VERSION}/site-packages/local.pth"
-echo "${PROJECT}/modules" >> "${PROJECT}/_tmp/AI/lib/python${PYTHON_VERSION}/site-packages/local.pth"
+echo "${LBB}/libs" > "${PROJECT}/.venv/lib/python${PYTHON_VERSION}/site-packages/local.pth"
+echo "${PROJECT}/modules" >> "${PROJECT}/.venv/lib/python${PYTHON_VERSION}/site-packages/local.pth"
 ```
 
 ## Download dataset
 From the project folder, execute the following.
 
 ```bash
+mkdir -p _tmp
 cd _tmp
 mkdir -p dataset
 cd dataset
@@ -54,6 +54,8 @@ pip install torch --index-url https://download.pytorch.org/whl/cpu
 # Add library paths to virtual environment
 LBB="$HOME/NoBlackBoxes/LastBlackBox"
 PROJECT="${LBB}/boxes/intelligence/pytorch/keyword_spotter"
+VENV="${LBB}/.venv"
+[ -x "${VENV}/bin/python" ] || VENV="${LBB}/_tmp/LBB"
 PYTHON_VERSION=$(python -c 'import sys; print(".".join(map(str, sys.version_info[:2])))')
-echo "${PROJECT}/modules" >> "${LBB}/_tmp/LBB/lib/python${PYTHON_VERSION}/site-packages/local.pth"
+echo "${PROJECT}/modules" >> "${VENV}/lib/python${PYTHON_VERSION}/site-packages/local.pth"
 ```

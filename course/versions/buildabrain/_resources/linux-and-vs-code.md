@@ -87,6 +87,12 @@ cd networks/remote-NB3/python/drive
 
 Here we navigate through multiple folders with one command. If you check the contents of this folder, you should see a single file called **drive.py**. This is a Python file that listens for key presses and then sends commands to your Arduino to cause the NB3 to move.
 
+First, activate the LBB Python environment. This makes the "sshkeyboard" and PySerial libraries available to the script.
+
+```bash
+Activate
+```
+
 Run this Python code (be careful! your NB3 will start moving if you press the arrow keys...make sure you don't drive it off the table)
 
 ```bash

@@ -7,11 +7,10 @@ A custom CPU loosely based on the MOS 6502 (and the RISC-V/AVR ISAs)
 ## Requirements
 
 ```bash
-# Create a python virtual environment
-mkdir _tmp
-cd _tmp
-python -m venv nbbpu
-source nbbpu/bin/activate
+# Navigate to this project and create its virtual environment
+cd $HOME/NoBlackBoxes/LastBlackBox/boxes/computers/NBBPU
+python -m venv .venv
+source .venv/bin/activate
 
 # Install python packages
 pip install apio

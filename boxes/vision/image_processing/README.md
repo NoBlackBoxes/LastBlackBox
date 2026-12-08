@@ -15,7 +15,7 @@ This directory contains image processing examples and tools for computer vision 
 
 **Note**: Make sure you have activated the LBB virtual environment before installing packages:
 ```bash
-source ~/NoBlackBoxes/LastBlackBox/_tmp/LBB/bin/activate
+Activate
 ```
 
 Then install the required packages:
