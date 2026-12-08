@@ -1,5 +1,5 @@
-# Requires installing sshkeyboard (on the system Python, which this script uses):
-#    sudo pip3 install --break-system-packages sshkeyboard
+# Requires the "sshkeyboard" library, installed into your *active* virtual environment:
+#    pip install sshkeyboard
 import os
 import time
 
