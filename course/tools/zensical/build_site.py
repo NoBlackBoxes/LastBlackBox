@@ -116,7 +116,8 @@ _MD_IMG_RE = re.compile(
 # authored lessons and generated repository READMEs stay GitHub-friendly.
 _VIMEO_VIDEO_BLOCK_RE = re.compile(
     r'^#### Watch this video: \[(?P<title>[^\]\n]+)\]\('
-    r'https://vimeo\.com/(?:manage/videos/)?(?P<id>[0-9]+)[^\s)]*\)\n'
+    r'https://vimeo\.com/(?:manage/videos/)?(?P<id>[0-9]+)'
+    r'(?:/(?P<hash>[A-Za-z0-9]+))?[^\s)]*\)\n'
     r'<p align="center">\n'
     r'<a href="[^"]+" title="Control\+Click to watch in new tab">'
     r'<img [^>\n]+/></a>\n'
@@ -158,13 +159,18 @@ def _embed_vimeo_videos(text: str) -> str:
     """Replace engine-rendered Vimeo thumbnails with native Zensical embeds.
 
     Keep a normal public Vimeo link in the heading as a playback fallback.
-    URLs copied from Vimeo's management interface are normalised by video ID.
+    URLs copied from Vimeo's management interface are normalised by video ID,
+    while unlisted-video hashes are retained for both links and embeds.
     """
     def replace(match: re.Match) -> str:
         title = match.group("title")
         video_id = match.group("id")
+        unlisted_hash = match.group("hash")
         public_url = f"https://vimeo.com/{video_id}"
         player_url = f"https://player.vimeo.com/video/{video_id}"
+        if unlisted_hash:
+            public_url += f"/{unlisted_hash}"
+            player_url += f"?h={unlisted_hash}"
         return (
             f"#### Watch this video: [{title}]({public_url})\n\n"
             f"![type:video]({player_url})"
