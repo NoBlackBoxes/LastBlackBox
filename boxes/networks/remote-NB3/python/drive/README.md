@@ -11,4 +11,4 @@ With your virtual environment activated, you just install the "sshkeyboard" libr
 pip install sshkeyboard
 ```
 
-**Note**: Because the library is installed *inside* the virtual environment, no `sudo` (and no `--break-system-packages` flag) is needed. The PySerial library that the script also needs is already installed on your NB3, and is visible to the environment through its "--system-site-packages" setting.
+**Note**: The PySerial library that the script also needs is already installed on your NB3, and your virtual environment sees it through its "--system-site-packages" setting.
