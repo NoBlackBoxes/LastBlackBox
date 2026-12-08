@@ -5,7 +5,7 @@ set -eu
 echo "Syncing LBB Git Repo..."
 git -C ${LBB} pull
 
-# Prefer the consolidated .venv; fall back to the legacy _tmp/LBB
+# Locate the LBB Python environment
 VENV="${LBB}/.venv"
 if [ ! -x "${VENV}/bin/python" ]; then
     VENV="${LBB}/_tmp/LBB"

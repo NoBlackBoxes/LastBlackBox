@@ -6,13 +6,14 @@ Virtual environments are self-contained installations of Python. All of the pack
 ## Create a virtual environment
 
 - Create a Python virtual environment in the **repository root** called ".venv"
-  - `.venv` is the conventional Python environment folder and is already ignored by Git.
+  - `.venv` is the folder name Python tools look for, so your editor and terminal find the environment on their own.
+  - Git ignores this folder, so your environment stays on your NB3 and is never uploaded to GitHub.
   - The "--prompt LBB" option keeps the shell prompt labeled "(LBB)" even though the folder is ".venv".
-  - If working on your NB3, then include the "--system-site-packages" flag to use libraries (packages) already installed within your RPi (NB3's) OS.
+  - The "--system-site-packages" flag lets the environment use the Python packages your NB3's OS already provides (such as PySerial and Picamera2). Without it, you would have to reinstall those packages inside the environment.
 
 ```bash
 cd $HOME/NoBlackBoxes/LastBlackBox                       # Navigate to repository root
-python -m venv .venv --prompt LBB --system-site-packages # On your NB3
+python -m venv .venv --prompt LBB --system-site-packages # Create the LBB environment
 ```
 
 - Activate the virtual environment
@@ -21,7 +22,6 @@ cd $HOME/NoBlackBoxes/LastBlackBox  # Navigate to repository root
 source .venv/bin/activate
 ```
   - *Note*: You will have to do this each time you want to use your custom Python installation. However, you can setup a Linux "alias" to create a simple shortcut command to *Activate* your LBB environment from anywhere in the terminal folder system. See instructions [here](/boxes/linux/shell/README.md).
-  - *Note*: Existing NB3s with a legacy `_tmp/LBB` environment can keep using it; the `Activate` alias falls back to that folder when `.venv` is absent.
 
 ## Install packages inside the environment
 Activate the LBB environment before installing Python packages:
@@ -61,9 +61,8 @@ You can include custom Python libraries by adding a ".pth" file to the *site-pac
 PYTHON_VERSION=$(python -c 'import sys; print(".".join(map(str, sys.version_info[:2])))')
 echo "Python version is $PYTHON_VERSION"
 
-# Select the LBB environment (new .venv, or legacy _tmp/LBB)
+# Select the LBB environment
 VENV="$HOME/NoBlackBoxes/LastBlackBox/.venv"
-[ -x "$VENV/bin/python" ] || VENV="$HOME/NoBlackBoxes/LastBlackBox/_tmp/LBB"
 
 # Insert the local libraries path (libs) into (>) a *.pth file contained in your LBB virtual environment
 echo "$HOME/NoBlackBoxes/LastBlackBox/libs" > "$VENV/lib/python${PYTHON_VERSION}/site-packages/local.pth"

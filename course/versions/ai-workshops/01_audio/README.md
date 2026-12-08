@@ -6,7 +6,7 @@ Simple workshop: speech → text (STT), text → speech (TTS), and an LLM in bet
 
 ## 1. Setup
 
-The workshop environment is already active (`.venv`, or the legacy `_tmp/LBB`). Do this once:
+The workshop environment is already active (`.venv`). Do this once:
 
 1. **Git pull** at the repo root (wherever your clone is, e.g. `NoBlackBoxes` or `LastBlackBox`):
   ```bash

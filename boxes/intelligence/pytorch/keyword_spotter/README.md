@@ -55,7 +55,6 @@ pip install torch --index-url https://download.pytorch.org/whl/cpu
 LBB="$HOME/NoBlackBoxes/LastBlackBox"
 PROJECT="${LBB}/boxes/intelligence/pytorch/keyword_spotter"
 VENV="${LBB}/.venv"
-[ -x "${VENV}/bin/python" ] || VENV="${LBB}/_tmp/LBB"
 PYTHON_VERSION=$(python -c 'import sys; print(".".join(map(str, sys.version_info[:2])))')
 echo "${PROJECT}/modules" >> "${VENV}/lib/python${PYTHON_VERSION}/site-packages/local.pth"
 ```
