@@ -33,13 +33,15 @@ jobs:
         with:
           version: "0.13.10"
           enable-cache: true
-          cache-dependency-glob: uv.lock
+          cache-dependency-glob: course/tools/zensical/uv.lock
 
       - name: Install locked dependencies
-        run: uv sync --locked
+        run: uv sync --project course/tools/zensical --locked
 
       - name: Build all sites
-        run: uv run --locked python course/tools/build_all.py
+        run: >-
+          uv run --project course/tools/zensical --locked
+          python course/tools/build_all.py
 
       - uses: actions/upload-pages-artifact@v5
         with:

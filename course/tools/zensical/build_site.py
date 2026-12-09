@@ -2,7 +2,8 @@
 """Build the unified Last Black Box Zensical site.
 
 Usage:
-    uv run --locked python course/tools/zensical/build_site.py
+    uv run --project course/tools/zensical --locked \
+        python course/tools/zensical/build_site.py
 
 Call tree:
     module execution
@@ -686,7 +687,7 @@ def _bundle_and_rewrite(md_files: list[pathlib.Path], staging: pathlib.Path) -> 
 
 def _run_zensical(staging: pathlib.Path, output: pathlib.Path) -> None:
     """Build inside *staging*, then copy the rendered site to *output*."""
-    venv = REPO_ROOT / ".venv"
+    venv = _HERE / ".venv"
     local_executables = (
         venv / "bin" / "zensical",          # Linux and macOS
         venv / "Scripts" / "zensical.exe",  # Windows
@@ -697,8 +698,9 @@ def _run_zensical(staging: pathlib.Path, output: pathlib.Path) -> None:
     )
     if executable is None:
         raise SystemExit(
-            "Zensical is not installed in the project environment. Run "
-            "'uv sync --locked' from the repository root."
+            "Zensical is not installed in the website project environment. Run "
+            "'uv sync --project course/tools/zensical --locked' from the "
+            "repository root."
         )
     cmd = [
         executable,

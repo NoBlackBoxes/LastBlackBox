@@ -3,7 +3,8 @@
 Rebuild every course README and the unified Zensical website.
 
 Usage:
-    uv run --locked python course/tools/build_all.py
+    uv run --project course/tools/zensical --locked \
+        python course/tools/build_all.py
 
 Stages:
     0. Run the LBB engine, regenerating all

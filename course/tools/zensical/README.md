@@ -127,9 +127,10 @@ authority for generated session READMEs and for the website's open-box map.
 | `course/versions/<course-slug>/index.md` | Optional authored override | Course author; assembled by `build_site.py` | Course landing-page body. |
 | `course/versions/<course-slug>/site/` | Optional authored assets | Course author; staged by `build_site.py` | Partner logo and metadata. |
 | `course/courses.json` | Authored configuration | Maintainer | Course registration, generation and publishing. |
-| `pyproject.toml` | Authored configuration | Maintainer | Direct website-build dependencies and supported Python versions. |
-| `.python-version` | Authored configuration | Maintainer | Python version used by uv locally and in CI. |
-| `uv.lock` | Generated and committed | uv | Exact cross-platform dependency versions for reproducible builds. |
+| `course/tools/zensical/pyproject.toml` | Authored configuration | Maintainer | Direct website-build dependencies and supported Python versions. |
+| `course/tools/zensical/.python-version` | Authored configuration | Maintainer | Python version used by uv locally and in CI. |
+| `course/tools/zensical/uv.lock` | Generated and committed | uv | Exact cross-platform dependency versions for reproducible builds. |
+| `course/tools/zensical/.venv/` | Generated local environment | uv | Ignored website-build environment; never edit or commit its contents. |
 | `course/tools/zensical/assets/` | Shared authored assets | Maintainer; copied by `build_site.py` | Small CSS additions for readable layout, videos and LBB-specific components. |
 | `course/tools/zensical/catalogue/` | Optional authored assets | Maintainer; staged by `build_site.py` | Per-course logos used by the root catalogue. |
 | `course/tools/zensical/.site-staging/` | Generated temporary content | `build_site.py` and Zensical | Complete Zensical input plus the initial output under `.site-staging/site/`. |
@@ -142,23 +143,27 @@ Run commands from the repository root. Install
 locked Python 3.11 environment:
 
 ```bash
-uv sync --locked
+uv sync --project course/tools/zensical --locked
 ```
 
-The same command works on Linux, macOS and Windows. `pyproject.toml` declares
-the direct dependency and supported Python range; `.python-version` selects
-Python 3.11; and `uv.lock` fixes the complete rendering environment.
+The same command works on Linux, macOS and Windows. The project files under
+`course/tools/zensical/` declare the direct dependency and supported Python
+range, select Python 3.11 and lock the complete rendering environment. uv
+creates the ignored environment at `course/tools/zensical/.venv/`; the
+repository root does not own a Python environment.
 
 Build all generated course content and every published website:
 
 ```bash
-uv run --locked python course/tools/build_all.py
+uv run --project course/tools/zensical --locked \
+  python course/tools/build_all.py
 ```
 
 Rebuild the website without regenerating the engine-owned READMEs:
 
 ```bash
-uv run --locked python course/tools/zensical/build_site.py
+uv run --project course/tools/zensical --locked \
+  python course/tools/zensical/build_site.py
 ```
 
 Plain `zensical build` from the repository root fails because there is
@@ -171,7 +176,7 @@ For debugging an already staged project, this lower-level command works after
 `build_site.py` has created the staging directory:
 
 ```bash
-uv run --locked zensical build \
+uv run --project course/tools/zensical --locked zensical build \
   --config-file course/tools/zensical/.site-staging/zensical.toml \
   --clean --strict
 ```
@@ -184,7 +189,8 @@ commands above perform those steps and produce the deployable artifact.
 Preview the complete generated site:
 
 ```bash
-uv run --locked python -m http.server -d docs 8000
+uv run --project course/tools/zensical --locked \
+  python -m http.server -d docs 8000
 ```
 
 Then open `http://localhost:8000/`. The server is needed because search and
@@ -207,8 +213,10 @@ Edit the template or reusable lesson, never the generated session README. After
 editing, regenerate content with:
 
 ```bash
-uv run --locked python course/tools/engine/generate_courses.py
+python3 course/tools/engine/generate_courses.py
 ```
+
+On Windows, use `py course/tools/engine/generate_courses.py` instead.
 
 GitHub-style callouts are supported unchanged by GitHub and Zensical:
 
