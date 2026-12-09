@@ -28,6 +28,10 @@ The '?' command replies with one line of comma-separated values:
 where ax,ay,az are acceleration in m/s^2 and gx,gy,gz are angular velocity in rad/s.
 If the IMU was not found at startup, the '?' command replies with an error message instead.
 
+All the motor commands (e, d, p, t, l, r) are silent - they send no reply. Only '?'
+produces output (apart from the two lines printed once at startup), so any line the
+host receives is either the answer to '?', or an error explaining that the IMU is missing.
+
 Note: the right wheel servo is mounted in reverse, so a value LESS than 90 makes the right wheel drive the robot forwards (and a value greater than 90 drives it backwards). The left wheel is mounted normally (greater than 90 is forwards). Any host software that drives this sketch must account for this.
 
 The commands 'e' and 'd' are used to enable and disable the motors, and do not need to be followed by an integer.
@@ -76,9 +80,10 @@ void loop() {
         // Read the incoming byte:
         int incomingByte = Serial.read();
         // if the byte is a recognised command character, read the next integer (if necessary) and set the servo position accordingly
+        // Motor commands are silent: they send no reply. The only command that
+        // produces output is '?', so the host always knows what a line is.
         switch(incomingByte) {
             case 'e': {
-                Serial.println("Enabling motors");
                 motorsEnabled = true;
                 leftWheel.attach(9);
                 rightWheel.attach(10);
@@ -87,9 +92,8 @@ void loop() {
                 break;
             }
             case 'd': {
-                Serial.println("Disabling motors");
                 motorsEnabled = false;
-                leftWheel.detach(); 
+                leftWheel.detach();
                 rightWheel.detach();
                 pan.detach();
                 tilt.detach();
@@ -97,54 +101,46 @@ void loop() {
             }
             case 'p': {
                 int panAngle = Serial.parseInt();
-                Serial.print("Panning to ");
-                Serial.println(panAngle);
                 pan.write(panAngle);
                 break;
             }
             case 't': {
                 int tiltAngle = Serial.parseInt();
-                Serial.print("Tilting to ");
-                Serial.println(tiltAngle);
                 tilt.write(tiltAngle);
                 break;
             }
             case 'l': {
                 int leftWheelAngle = Serial.parseInt();
-                Serial.print("Setting left wheel to ");
-                Serial.println(leftWheelAngle);
                 leftWheel.write(leftWheelAngle);
                 break;
             }
             case 'r': {
                 int rightWheelAngle = Serial.parseInt();
-                Serial.print("Setting right wheel to ");
-                Serial.println(rightWheelAngle);
                 rightWheel.write(rightWheelAngle);
                 break;
             }
-                        case '?': {
-                                        if (!imuOK) {
-                                            Serial.println("IMU not available");
-                                            break;
-                                        }
-                                        // Read the latest accelerometer and gyroscope values
-                                        sensors_event_t accel, gyro, temp;
-                                        lsm6dsox.getEvent(&accel, &gyro, &temp);
-                                        // Send them on one line: ax,ay,az (m/s^2) then gx,gy,gz (rad/s)
-                                        Serial.print(accel.acceleration.x, 4);
-                                        Serial.print(",");
-                                        Serial.print(accel.acceleration.y, 4);
-                                        Serial.print(",");
-                                        Serial.print(accel.acceleration.z, 4);
-                                        Serial.print(",");
-                                        Serial.print(gyro.gyro.x, 4);
-                                        Serial.print(",");
-                                        Serial.print(gyro.gyro.y, 4);
-                                        Serial.print(",");
-                                        Serial.println(gyro.gyro.z, 4);
-                                        break;
-                                    }
+            case '?': {
+                if (!imuOK) {
+                    Serial.println("IMU not available");
+                    break;
+                }
+                // Read the latest accelerometer and gyroscope values
+                sensors_event_t accel, gyro, temp;
+                lsm6dsox.getEvent(&accel, &gyro, &temp);
+                // Send them on one line: ax,ay,az (m/s^2) then gx,gy,gz (rad/s)
+                Serial.print(accel.acceleration.x, 4);
+                Serial.print(",");
+                Serial.print(accel.acceleration.y, 4);
+                Serial.print(",");
+                Serial.print(accel.acceleration.z, 4);
+                Serial.print(",");
+                Serial.print(gyro.gyro.x, 4);
+                Serial.print(",");
+                Serial.print(gyro.gyro.y, 4);
+                Serial.print(",");
+                Serial.println(gyro.gyro.z, 4);
+                break;
+            }
         }
     }
 

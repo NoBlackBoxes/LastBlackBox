@@ -173,6 +173,8 @@ We spin on the spot and stop as soon as $\theta$ reaches $-90^\circ$ ($-\pi/2$ r
    ```
 
    The last number is the Z gyro. Turn the robot by hand and watch it change sign.
+
+   The motor commands (`e`, `d`, `p`, `t`, `l`, `r`) are **silent** - they send nothing back. `?` is the only command that replies, which is why the Python client can simply read one line per query.
 5. On the Raspberry Pi, activate the LBB virtual environment (see the [virtual environment guide](../../../python/virtual_environments/README.md)) and run:
 
    ```bash

@@ -78,25 +78,19 @@ def stop():
 def read_imu():
     """Ask the hindbrain for one IMU reading.
 
-    Returns (ax, ay, az, gx, gy, gz), or None if no valid line arrived.
-    The hindbrain also prints acknowledgements ("Setting left wheel to ...")
-    so we skip any line that is not six comma-separated numbers.
+    Returns (ax, ay, az, gx, gy, gz), or None if the reply was not valid.
+    Motor commands are silent, so the answer to '?' is the only line the
+    hindbrain sends back.
     """
     ser.reset_input_buffer()
     send("?")
-    deadline = time.monotonic() + 0.5
-    while time.monotonic() < deadline:
-        line = ser.readline().decode(errors="ignore").strip()
-        if not line:
-            continue
-        parts = line.split(",")
-        if len(parts) != 6:
-            continue
-        try:
-            return tuple(float(p) for p in parts)
-        except ValueError:
-            continue
-    return None
+    parts = ser.readline().decode(errors="ignore").strip().split(",")
+    if len(parts) != 6:
+        return None
+    try:
+        return tuple(float(p) for p in parts)
+    except ValueError:
+        return None
 
 
 def read_yaw_rate():
