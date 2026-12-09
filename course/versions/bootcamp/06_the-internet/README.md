@@ -44,7 +44,7 @@ Cable (MiniUSB-20cm)|Short mini-USB to Type-A cable (20 cm)|1|Cables (001)|[-D-]
   - Python example code to send serial commands: [python serial](/boxes/networks/serial_protocol/python/serial_blink/serial_blink.py)
   - Arduino example code to respond to a single serial command with LED: [arduino serial server](/boxes/networks/serial_protocol/arduino/serial_server/serial_server.ino)
 - Python example code that combines keypress detection and serial command writing: [python kerial](/boxes/networks/remote-NB3/python/kerial/kerial.py)
-  - Arduino example code to respond to a multiple serial command with different servo movements: [arduino serial controller](/boxes/networks/remote-NB3/arduino/serial_controller/serial_controller.ino)
+  - Arduino example code to respond to a multiple serial command with different servo movements: [arduino hindbrain serial](/boxes/networks/remote-NB3/arduino/hindbrain-serial/hindbrain-serial.ino)
 - Python example code that combines keypress detection (using a more capable library, **sshkeyboard**, that also detects when a key is held down) and serial command writing: [python drive](/boxes/networks/remote-NB3/python/drive/drive.py)
 - **HAVE FUN!**
 
@@ -146,7 +146,7 @@ Cable (MiniUSB-20cm)|Short mini-USB to Type-A cable (20 cm)|1|Cables (001)|[-D-]
 
 - **GOAL**: Host a website on your NB3 that has interactive buttons that you click (or touch on a touchscreen). Each button will generate different motions of your robot (forward, backward, left, right, etc.).
 - This is a ***creative*** task with lots of different solutions. However, to get you started, we have created the example code described below.
-- Upload the [serial controller](/boxes/networks/remote-NB3/arduino/serial_controller/serial_controller.ino) code to your **Arduino** hindbrain.
+- Upload the [hindbrain serial](/boxes/networks/remote-NB3/arduino/hindbrain-serial/hindbrain-serial.ino) code to your **Arduino** hindbrain.
   - *Optional*: Expand your hindbrain command repertoire to include LED blinks, buzzes...the choice is yours.
 - Host a website with interactive buttons by running the [Remote Control GUI](/boxes/servers/python/remote-NB3_GUI/remote_control_GUI.py) server code on your NB3.
   - The website's HTML, CSS, and Javascript is [here](/boxes/servers/python/remote-NB3_GUI/site/).
