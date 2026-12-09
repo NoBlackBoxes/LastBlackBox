@@ -151,6 +151,14 @@ This loop runs about 50 times per second. Each time it measures, computes the er
 
 Start small and increase `KP` until it corrects promptly without oscillating.
 
+### Why we also need $K_i$
+
+A P controller always needs a standing error to produce a standing correction. Keeping two mismatched servos in a straight line takes a small, permanent difference between the wheel speeds, and with P alone the only way to get that difference is for the robot to keep rotating slowly. The drift never disappears, it only gets smaller as you raise $K_p$ - at the cost of a twitchy robot. The **integral** (I) term fixes this by adding up the error over time:
+
+$$u = K_p\,e + K_i \sum e \, \Delta t$$
+
+As soon as that sum has grown large enough to supply the correction on its own, the error can fall to zero and the robot really does drive straight. The sum is in radians, so it is easy to read: it is roughly the heading error the robot has been carrying, and $1/K_i$ sets how quickly that memory builds up. Two practical details: clear the sum at the start of each straight section (otherwise it carries the error from the last one with it), and clamp it (`KI_LIMIT` in `navigation.py`), or it can build up while the robot is standing still and then produce a lurch as soon as it moves.
+
 ### Turning exactly 90 degrees
 
 For the turn we use the same sensor differently. Angular velocity is the rate of change of angle, so we add up (integrate) the gyro readings over time:
