@@ -16,127 +16,7 @@ The public site is
 Authored and generated Markdown remains under `course/` and `boxes/`; the final
 local deployment artifact is `docs/`.
 
-## Architecture
-
-```mermaid
-flowchart TD
-    subgraph sources["✎ Authored sources"]
-        course_list["course/courses.json<br/>Central course list and build settings"]
-        versions["course/versions/&lt;course-slug&gt;/<br/>Course landing pages and session templates"]
-        boxes["boxes/&lt;box&gt;/_resources/lessons/<br/>Reusable lessons and assets"]
-        theme["course/tools/zensical/assets/<br/>Small layout and component overrides"]
-    end
-
-    subgraph tools["⚙︎ Build tools"]
-        engine["libs/LBB/Engine/<br/>Reusable-content engine"]
-        build["course/tools/build_all.py<br/>Complete build orchestrator"]
-        site["course/tools/zensical/build_site.py<br/>Unified website staging and build"]
-        zensical["Zensical<br/>Markdown to static website"]
-    end
-
-    subgraph generated["◇ Generated content"]
-        session_readmes["course/versions/&lt;course-slug&gt;/&lt;NN&gt;_&lt;session-slug&gt;/README.md<br/>Generated session README"]
-        box_readmes["boxes/&lt;box&gt;/README.md<br/>Generated box README"]
-        staging["course/tools/zensical/.site-staging/content/<br/>Temporary unified Zensical input"]
-        rendered["course/tools/zensical/.site-staging/site/<br/>Initial rendered site"]
-    end
-
-    subgraph output["🌐︎ Website"]
-        website["docs/<br/>Selector, course pages, search and sitemap"]
-        pages["GitHub Pages"]
-    end
-
-    build --> engine
-    build --> site
-    course_list --> engine
-    course_list --> site
-    versions --> engine
-    boxes --> engine
-    engine --> session_readmes
-    engine --> box_readmes
-    session_readmes --> site
-    versions --> site
-    theme --> site
-    site --> staging
-    staging --> zensical
-    zensical --> rendered
-    rendered -->|"Copied by build_site.py"| website
-    website --> pages
-```
-
-### Build sequence
-
-The architecture diagram shows ownership and data flow. The sequence below
-shows the order in which the complete build runs:
-
-```mermaid
-sequenceDiagram
-    actor Runner as Developer or GitHub Actions
-    participant Build as build_all.py
-    participant Courses as generate_courses.py
-    participant Config as LBB.config
-    participant CourseList as course/courses.json
-    participant Engine as LBB Engine
-    participant Site as zensical/build_site.py
-    participant Zensical
-    participant Output as docs/
-
-    Runner->>Build: Run the complete build
-    Build->>Courses: Regenerate course content
-    Courses->>Config: Import course configuration
-    Config->>CourseList: Load and validate the central course list
-    CourseList-->>Config: Enabled courses and course slugs
-
-    loop Each course with generate = true
-        Courses->>Engine: Load and render the course
-        Note right of Engine: Read session templates and expand reusable lessons
-        Engine-->>Courses: Rendered session Markdown
-        Courses->>Courses: Write session README.md files
-    end
-
-    Courses->>Engine: Render the full reference course
-    Engine-->>Courses: Rendered box Markdown
-    Courses->>Courses: Write boxes/&lt;box&gt;/README.md files
-    Courses-->>Build: Content generation complete
-
-    Build->>Site: Build the unified website
-    Site->>Config: Import course configuration
-    Config->>CourseList: Load and validate the central course list
-    CourseList-->>Config: Published courses and metadata
-    Site->>Site: Stage selector, landing pages, sessions and assets
-    Site->>Site: Rewrite links, materials blocks and Vimeo videos
-    Site->>Zensical: Build the staged project in strict mode
-    Zensical-->>Site: Render .site-staging/site/
-    Site->>Output: Replace docs/ with the rendered site
-    Site-->>Build: Website build complete
-    Build-->>Runner: Complete deployable website
-```
-
-The authored course-level `README.md` is a repository-facing overview. It is
-not used to generate the website or session content. Session templates are the
-authority for generated session READMEs and for the website's open-box map.
-
-## File ownership
-
-| Path | Ownership | Written or assembled by | Purpose |
-|---|---|---|---|
-| `course/versions/<course-slug>/README.md` | Authored | Course author | Repository-facing overview and descriptive schedule. |
-| `course/versions/<course-slug>/<NN>_<session-slug>/_resources/template.md` | Authored | Course author | Session structure containing `{Box:Lesson}` lesson tags. |
-| `course/versions/<course-slug>/<NN>_<session-slug>/README.md` | Generated | LBB engine | Generated session Markdown; do not edit directly. |
-| `boxes/<box>/README.md` | Generated | LBB engine | Full-reference Markdown for one black box; do not edit directly. |
-| `course/versions/<course-slug>/index.md` | Optional authored override | Course author; assembled by `build_site.py` | Course landing-page body. |
-| `course/versions/<course-slug>/site/` | Optional authored assets | Course author; staged by `build_site.py` | Partner logo and metadata. |
-| `course/courses.json` | Authored configuration | Maintainer | Course registration, generation and publishing. |
-| `course/tools/zensical/pyproject.toml` | Authored configuration | Maintainer | Direct website-build dependencies and supported Python versions. |
-| `course/tools/zensical/.python-version` | Authored configuration | Maintainer | Python version used by uv locally and in CI. |
-| `course/tools/zensical/uv.lock` | Generated and committed | uv | Exact cross-platform dependency versions for reproducible builds. |
-| `course/tools/zensical/.venv/` | Generated local environment | uv | Ignored website-build environment; never edit or commit its contents. |
-| `course/tools/zensical/assets/` | Shared authored assets | Maintainer; copied by `build_site.py` | Small CSS additions for readable layout, videos and LBB-specific components. |
-| `course/tools/zensical/catalogue/` | Optional authored assets | Maintainer; staged by `build_site.py` | Per-course logos used by the root catalogue. |
-| `course/tools/zensical/.site-staging/` | Generated temporary content | `build_site.py` and Zensical | Complete Zensical input plus the initial output under `.site-staging/site/`. |
-| `docs/` | Generated output | Copied from `.site-staging/site/` by `build_site.py` | GitHub Pages artifact; never edit directly. |
-
-## Local setup
+## Local development
 
 Run commands from the repository root. Install
 [uv](https://docs.astral.sh/uv/getting-started/installation/), then create the
@@ -152,6 +32,12 @@ range, select Python 3.11 and lock the complete rendering environment. uv
 creates the ignored environment at `course/tools/zensical/.venv/`; the
 repository root does not own a Python environment.
 
+Manual environment activation is not required. The documented commands use
+`uv run` with `--project course/tools/zensical` to run inside the project
+environment automatically.
+
+### Build and preview
+
 Build all generated course content and every published website:
 
 ```bash
@@ -166,26 +52,6 @@ uv run --project course/tools/zensical --locked \
   python course/tools/zensical/build_site.py
 ```
 
-Plain `zensical build` from the repository root fails because there is
-intentionally no committed root `zensical.toml` or standalone Zensical content
-tree. `build_site.py` generates both under
-`course/tools/zensical/.site-staging/` after assembling course content and
-rewriting links.
-
-For debugging an already staged project, this lower-level command works after
-`build_site.py` has created the staging directory:
-
-```bash
-uv run --project course/tools/zensical --locked zensical build \
-  --config-file course/tools/zensical/.site-staging/zensical.toml \
-  --clean --strict
-```
-
-This lower-level command rebuilds only the content already in staging. It does
-not restage repository sources or copy its output from
-`course/tools/zensical/.site-staging/site/` into `docs/`. The supported Python
-commands above perform those steps and produce the deployable artifact.
-
 Preview the complete generated site:
 
 ```bash
@@ -196,7 +62,28 @@ uv run --project course/tools/zensical --locked \
 Then open `http://localhost:8000/`. The server is needed because search and
 other browser features do not work reliably when HTML is opened as local files.
 
+### VS Code
+
+For editor integration, open the Command Palette with `Ctrl+Shift+P`
+(`Cmd+Shift+P` on macOS), run **Python: Select Interpreter**, and select:
+
+`course/tools/zensical/.venv/bin/python`
+
+On Windows, select
+`course\tools\zensical\.venv\Scripts\python.exe` instead. This selection is
+only needed for VS Code features such as analysis, debugging and interactive
+Python use; it is not required for the documented `uv run` commands. Open a
+new terminal after changing the interpreter.
+
 ## Authoring
+
+Session templates and reusable lessons are authored sources. Session and box
+READMEs, `.site-staging/` and `docs/` are generated and must not be edited
+directly. See [File ownership](#file-ownership) for the complete list.
+
+The authored course-level `README.md` is a repository-facing overview. It is
+not used to generate the website or session content. Session templates are the
+authority for generated session READMEs and for the website's open-box map.
 
 ### Sessions and reusable lessons
 
@@ -300,7 +187,123 @@ course/versions/<course-slug>/site/
 `partner.json` may contain `url` and `label` strings. The build validates this
 metadata and writes the markup at build time.
 
-## Build behavior
+## Architecture
+
+```mermaid
+flowchart TD
+    subgraph sources["✎ Authored sources"]
+        course_list["course/courses.json<br/>Central course list and build settings"]
+        versions["course/versions/&lt;course-slug&gt;/<br/>Course landing pages and session templates"]
+        boxes["boxes/&lt;box&gt;/_resources/lessons/<br/>Reusable lessons and assets"]
+        theme["course/tools/zensical/assets/<br/>Small layout and component overrides"]
+    end
+
+    subgraph tools["⚙︎ Build tools"]
+        engine["libs/LBB/Engine/<br/>Reusable-content engine"]
+        build["course/tools/build_all.py<br/>Complete build orchestrator"]
+        site["course/tools/zensical/build_site.py<br/>Unified website staging and build"]
+        zensical["Zensical<br/>Markdown to static website"]
+    end
+
+    subgraph generated["◇ Generated content"]
+        session_readmes["course/versions/&lt;course-slug&gt;/&lt;NN&gt;_&lt;session-slug&gt;/README.md<br/>Generated session README"]
+        box_readmes["boxes/&lt;box&gt;/README.md<br/>Generated box README"]
+        staging["course/tools/zensical/.site-staging/content/<br/>Temporary unified Zensical input"]
+        rendered["course/tools/zensical/.site-staging/site/<br/>Initial rendered site"]
+    end
+
+    subgraph output["🌐︎ Website"]
+        website["docs/<br/>Selector, course pages, search and sitemap"]
+        pages["GitHub Pages"]
+    end
+
+    build --> engine
+    build --> site
+    course_list --> engine
+    course_list --> site
+    versions --> engine
+    boxes --> engine
+    engine --> session_readmes
+    engine --> box_readmes
+    session_readmes --> site
+    versions --> site
+    theme --> site
+    site --> staging
+    staging --> zensical
+    zensical --> rendered
+    rendered -->|"Copied by build_site.py"| website
+    website --> pages
+```
+
+### File ownership
+
+| Path | Ownership | Written or assembled by | Purpose |
+|---|---|---|---|
+| `course/versions/<course-slug>/README.md` | Authored | Course author | Repository-facing overview and descriptive schedule. |
+| `course/versions/<course-slug>/<NN>_<session-slug>/_resources/template.md` | Authored | Course author | Session structure containing `{Box:Lesson}` lesson tags. |
+| `course/versions/<course-slug>/<NN>_<session-slug>/README.md` | Generated | LBB engine | Generated session Markdown; do not edit directly. |
+| `boxes/<box>/README.md` | Generated | LBB engine | Full-reference Markdown for one black box; do not edit directly. |
+| `course/versions/<course-slug>/index.md` | Optional authored override | Course author; assembled by `build_site.py` | Course landing-page body. |
+| `course/versions/<course-slug>/site/` | Optional authored assets | Course author; staged by `build_site.py` | Partner logo and metadata. |
+| `course/courses.json` | Authored configuration | Maintainer | Course registration, generation and publishing. |
+| `course/tools/zensical/pyproject.toml` | Authored configuration | Maintainer | Direct website-build dependencies and supported Python versions. |
+| `course/tools/zensical/.python-version` | Authored configuration | Maintainer | Python version used by uv locally and in CI. |
+| `course/tools/zensical/uv.lock` | Generated and committed | uv | Exact cross-platform dependency versions for reproducible builds. |
+| `course/tools/zensical/.venv/` | Generated local environment | uv | Ignored website-build environment; never edit or commit its contents. |
+| `course/tools/zensical/assets/` | Shared authored assets | Maintainer; copied by `build_site.py` | Small CSS additions for readable layout, videos and LBB-specific components. |
+| `course/tools/zensical/catalogue/` | Optional authored assets | Maintainer; staged by `build_site.py` | Per-course logos used by the root catalogue. |
+| `course/tools/zensical/.site-staging/` | Generated temporary content | `build_site.py` and Zensical | Complete Zensical input plus the initial output under `.site-staging/site/`. |
+| `docs/` | Generated output | Copied from `.site-staging/site/` by `build_site.py` | GitHub Pages artifact; never edit directly. |
+
+### Build sequence
+
+The architecture diagram shows ownership and data flow. The sequence below
+shows the order in which the complete build runs:
+
+```mermaid
+sequenceDiagram
+    actor Runner as Developer or GitHub Actions
+    participant Build as build_all.py
+    participant Courses as generate_courses.py
+    participant Config as LBB.config
+    participant CourseList as course/courses.json
+    participant Engine as LBB Engine
+    participant Site as zensical/build_site.py
+    participant Zensical
+    participant Output as docs/
+
+    Runner->>Build: Run the complete build
+    Build->>Courses: Regenerate course content
+    Courses->>Config: Import course configuration
+    Config->>CourseList: Load and validate the central course list
+    CourseList-->>Config: Enabled courses and course slugs
+
+    loop Each course with generate = true
+        Courses->>Engine: Load and render the course
+        Note right of Engine: Read session templates and expand reusable lessons
+        Engine-->>Courses: Rendered session Markdown
+        Courses->>Courses: Write session README.md files
+    end
+
+    Courses->>Engine: Render the full reference course
+    Engine-->>Courses: Rendered box Markdown
+    Courses->>Courses: Write boxes/&lt;box&gt;/README.md files
+    Courses-->>Build: Content generation complete
+
+    Build->>Site: Build the unified website
+    Site->>Config: Import course configuration
+    Config->>CourseList: Load and validate the central course list
+    CourseList-->>Config: Published courses and metadata
+    Site->>Site: Stage selector, landing pages, sessions and assets
+    Site->>Site: Rewrite links, materials blocks and Vimeo videos
+    Site->>Zensical: Build the staged project in strict mode
+    Zensical-->>Site: Render .site-staging/site/
+    Site->>Output: Replace docs/ with the rendered site
+    Site-->>Build: Website build complete
+    Build-->>Runner: Complete deployable website
+```
+
+### Build behavior
 
 `build_site.py` generates one Zensical project containing the root selector and
 every published course. This gives the complete site one navigation hierarchy,
@@ -326,6 +329,28 @@ navigation, breadcrumbs, search, page outline, palette and sitemap generation.
 The shared `assets/stylesheets/extra.css` provides the remaining LBB-specific
 content width, video sizing, catalogue cards, partner branding and curriculum
 grid. There are no custom JavaScript files or page-template overrides.
+
+## Advanced debugging
+
+Plain `zensical build` from the repository root fails because there is
+intentionally no committed root `zensical.toml` or standalone Zensical content
+tree. `build_site.py` generates both under
+`course/tools/zensical/.site-staging/` after assembling course content and
+rewriting links.
+
+For debugging an already staged project, this lower-level command works after
+`build_site.py` has created the staging directory:
+
+```bash
+uv run --project course/tools/zensical --locked zensical build \
+  --config-file course/tools/zensical/.site-staging/zensical.toml \
+  --clean --strict
+```
+
+This lower-level command rebuilds only the content already in staging. It does
+not restage repository sources or copy its output from
+`course/tools/zensical/.site-staging/site/` into `docs/`. The supported Python
+commands above perform those steps and produce the deployable artifact.
 
 ## CI and deployment
 
