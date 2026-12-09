@@ -61,3 +61,7 @@ vision_env/
 
 # YOLO model weights (large files)
 *yolo*.pt
+
+# Debugging logs from navigation module
+navigation_debug.png
+navigation_debug.csv
