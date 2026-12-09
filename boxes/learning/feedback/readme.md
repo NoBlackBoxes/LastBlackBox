@@ -27,7 +27,8 @@ I2C commands are similar to our (char)(integer) command strings that we use with
 Name|Description
 :-------|:----------
 `hindbrain_with_sensing.ino`|This is our hindbrain servo controller, extended to support a `?` command that reports the LSM6DSOX accelerometer and gyroscope.
-`navigation.py`|Example Python script that drives the robot in a square using gyro feedback.
+`navigation.py`|Example Python script that drives the robot in a square using gyro feedback. Run it with `--debug` to get a CSV trace instead of messages.
+`plot_navigation.py`|Runs `navigation.py --debug`, then plots the yaw angle and yaw rate against time with the drive/turn commands marked, so you can see (for example) whether the robot keeps rotating after a stop command.
 
 
 ---
