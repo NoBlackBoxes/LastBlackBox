@@ -37,8 +37,8 @@ sudo apt install python3.11-venv
 ## Create and activate the virtual environment
 
 ``` bash
-python3 -m venv vision_env
-source vision_env/bin/activate
+python3 -m venv .venv --prompt vision_env
+source .venv/bin/activate
 ```
 
 Check it:
@@ -49,8 +49,8 @@ which pip
 python --version
 ```
 
-Expected: - Python path inside `vision_env` - Pip path inside
-`vision_env` - Python 3.11.x
+Expected: - Python path inside `.venv` - Pip path inside
+`.venv` - Python 3.11.x
 
 
 ## Upgrade packaging tools
@@ -151,5 +151,5 @@ python -c "import jupyter; import ipykernel; print('jupyter ok')"
   - `Python: Select Interpreter`
 - Choose **Enter interpreter path**, then select:
 
-~/NoBlackBoxes/LastBlackBox/course/versions/ai-workshops/02_vision/_resources/chromebook/vision_env/bin/python
+~/NoBlackBoxes/LastBlackBox/course/versions/ai-workshops/02_vision/_resources/chromebook/.venv/bin/python
 

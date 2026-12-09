@@ -13,10 +13,13 @@ You can connect any speaker with a standard 3.5 mm plug (the headphone plug) int
 </p>
 
 ## Install required Python packages
+Activate the LBB Python environment first, then install the packages there:
 ```bash
-pip3 install openai
-pip3 install pyttsx3
+Activate
+pip install openai pyttsx3
 ```
+
+If `Activate` is not available, follow the [virtual environment setup guide](/boxes/python/virtual_environments/README.md).
 
 ## Install text-to-speech library
 ```bash

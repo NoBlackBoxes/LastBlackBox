@@ -1,8 +1,22 @@
-# Requires installing sshkeyboard: pip install sshkeyboard
+# Requires the "sshkeyboard" package in the LBB Python environment:
+#    Activate
+#    pip install sshkeyboard
+# PySerial is provided by the OS (python3-serial) and is visible inside the
+# LBB environment (created with --system-site-packages).
 import os
-import serial
 import time
-from sshkeyboard import listen_keyboard
+
+try:
+    import serial
+    from sshkeyboard import listen_keyboard
+except ModuleNotFoundError as error:
+    raise SystemExit(
+        f"Missing Python package: {error.name}\n"
+        "Activate the LBB environment and install packages there:\n"
+        "    Activate\n"
+        "    pip install sshkeyboard\n"
+        "PySerial is provided by python3-serial (sudo apt install python3-serial)."
+    )
 
 # Turn off key echo
 os.system("stty -echo")

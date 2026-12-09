@@ -29,9 +29,9 @@ Name|Description| # |Package|Data|Link|
 
 > We will next create a Python **virtual environment** on our NB3 that will isolate the specific Python packages we require for the course from the Python packages used by the Raspberry Pi's operating system.
 
-- **TASK**: Create a "virtual environment" called LBB
+- **TASK**: Create the "LBB" virtual environment (in a folder called ".venv")
     - Follow the instructions here: [virtual environments](/boxes/python/virtual_environments/README.md)
-> You should now have a virtual environment activated (and installed in the folder "_tmp/LBB").
+> You should now have a virtual environment activated (and installed in the folder ".venv").
 - **TASK**: Add an "Alias" to make it easy to activate your "virtual environment" from the terminal.
 - *code*
 ```bash

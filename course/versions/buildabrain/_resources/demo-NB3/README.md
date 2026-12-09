@@ -5,11 +5,15 @@ A set of tools for easily running demos of NB3's abilities
 These demos assume you have a complete *hardware* (Hindbrain, Muscles, Power, Midbrain, Ear, Mouth, Eye, and NPU) and *software* installation on the NB3. If you have followed the course, then this should be the case (and you will have already used these demos!). However, if you have only completed the *hardware* installation, then a "clone" of the NB3's OS (RPiOS with required software libraries and drivers pre-installed) can be downloaded here: [NB3 OS Clone] (dropbox)
 
 ## Environment
-The NB3's bash shell has a custom "alias" to activate the LBB python virtual environment. The LBB environment contains number of useful python packages installed, including the NB3 libraries used in the following demos. You must have the virtual environment active to run the NB3 demos.
+The NB3's bash shell has a custom "Activate" alias for the LBB Python virtual environment. The environment contains the Python packages and NB3 libraries used by the following demos.
+
+Activate it before running any demo. Your prompt should then start with `(LBB)`:
 
 ```bash
 Activate
 ```
+
+The aliases below run `python` from your shell, so they only use the LBB environment while it is active.
 
 ## Aliases
 The following "aliases" are stored in the student user's *.bashrc* file. They all run python scripts that are stored throughout the LBB repository. These aliases can be run from anywhere.
@@ -29,9 +33,10 @@ Music   # Play some music through the speaker
 ```bash
 sudo apt install build-essential python3-dev vim hdparm sysbench speedtest-cli portaudio19-dev
 ```
-- Python
+- Python (run these after `Activate`)
 ```bash
-pip install --upgrade pip setuptools wheel pip install numpy==1.26.4 scipy matplotlib opencv-python pyaudio wave soundfile sshkeyboard netifaces tflite-runtime
+pip install --upgrade pip setuptools wheel
+pip install numpy==1.26.4 scipy matplotlib opencv-python pyaudio wave soundfile sshkeyboard netifaces tflite-runtime
 ```
 
 ## Cloning a working NB3 SD card

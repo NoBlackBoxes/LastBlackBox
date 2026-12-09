@@ -15,7 +15,13 @@ export LBB="${HOME}/NoBlackBoxes/LastBlackBox"
 
 # LBB Aliases
 # -----------
-alias Activate="source ${LBB}/_tmp/LBB/bin/activate" # Activate LBB python virtual environment
+# Activate the LBB Python environment
+alias Activate='if [ -f "${LBB}/.venv/bin/activate" ]; then source "${LBB}/.venv/bin/activate"; else source "${LBB}/_tmp/LBB/bin/activate"; fi'
+
+# Demo Python interpreter
+# -----------------------
+# The demo aliases run "python", which resolves to the LBB environment only
+# while it is active. Run "Activate" before using them.
 
 # Demo Aliases
 # ------------

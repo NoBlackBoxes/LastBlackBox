@@ -57,6 +57,8 @@ node_modules/
 out/
 
 # Virtual environments
+.venv/
+# Legacy AI workshop environment
 vision_env/
 
 # YOLO model weights (large files)

@@ -107,9 +107,10 @@ void stop()
 ## Remote Control your NB3
 If you connect to your NB3's Raspberry Pi via SSH, then you can run commands on your Raspberry Pi remotely. The Python code [here](/boxes/networks/remote-NB3/python/drive/drive.py) listens for a keypress (either the up, down, left, or right arrow) and then sends the appropriate command to your Arduino to drive forward, backward, or turn. You can exit this Python code by pressing 'q' to quit.
 
-To run this code, you can navigate to the folder containing the file and run it with Python.
+To run this code, activate the LBB Python environment, then navigate to the folder containing the file and run it with Python.
 ```bash
 cd $HOME/NoBlackBoxes/LastBlackBox/boxes/networks/remote-NB3/python/drive
+Activate
 python drive.py
 ```
 
@@ -117,3 +118,5 @@ python drive.py
 ```bash
 Drive
 ```
+
+The `Drive` alias runs `python` from your shell, so activate the LBB environment before using it.
