@@ -32,33 +32,37 @@ import matplotlib.pyplot as plt
 SCRIPT_DIR = Path(__file__).resolve().parent
 NAVIGATION = SCRIPT_DIR / "navigation.py"
 
-FIELDS = ("t", "event", "side", "left", "right", "angle_deg", "rate_dps")
+FIELDS = ("t", "event", "move", "left", "right", "angle_deg", "rate_dps")
 
 # Vertical line styling per event. Wheel changes are handled separately
 # (there are far too many of them to draw every one).
 EVENT_STYLES = {
     "MOTORS_ENABLED": ("tab:green", 1.5, "-"),
     "MOTORS_OFF": ("tab:green", 1.5, "-"),
-    "SQUARE_COMPLETE": ("tab:green", 1.5, "-"),
+    "PATH_COMPLETE": ("tab:green", 1.5, "-"),
     "CALIBRATION_START": ("tab:orange", 1.2, ":"),
     "CALIBRATION_END": ("tab:orange", 1.2, ":"),
     "DRIVE_START": ("tab:blue", 1.2, "--"),
     "DRIVE_END": ("tab:blue", 1.2, "--"),
     "TURN_START": ("tab:red", 1.6, "-"),
     "TURN_END": ("tab:red", 1.6, "-"),
+    "PAUSE_START": ("tab:gray", 1.2, ":"),
+    "PAUSE_END": ("tab:gray", 1.2, ":"),
 }
 
 # Short names for the plot: the raw event names are too long to fit as labels.
 EVENT_LABELS = {
     "MOTORS_ENABLED": "motors on",
     "MOTORS_OFF": "motors off",
-    "SQUARE_COMPLETE": "done",
+    "PATH_COMPLETE": "done",
     "CALIBRATION_START": "calibrating",
     "CALIBRATION_END": "calibrated",
     "DRIVE_START": "drive",
     "DRIVE_END": "stop",
     "TURN_START": "turn",
     "TURN_END": "stop",
+    "PAUSE_START": "wait",
+    "PAUSE_END": "go",
 }
 
 # A wheel change smaller than this is just the P controller trimming; only
@@ -81,7 +85,7 @@ def parse_log(text):
             rows.append({
                 "t": float(parts[0]),
                 "event": parts[1].strip(),
-                "side": int(parts[2]),
+                "move": int(parts[2]),
                 "left": int(parts[3]),
                 "right": int(parts[4]),
                 "angle_deg": float(parts[5]),
@@ -93,11 +97,12 @@ def parse_log(text):
     return rows
 
 
-def record(csv_path):
+def record(csv_path, extra=()):
     """Run navigation.py in debug mode and save (and return) its CSV output."""
-    command = [sys.executable, str(NAVIGATION), "--debug"]
+    command = [sys.executable, str(NAVIGATION), "--debug", *extra]
     print("Running: " + " ".join(command))
-    result = subprocess.run(command, capture_output=True, text=True)
+    result = subprocess.run(command, capture_output=True, text=True,
+                            check=False)
 
     if result.stderr.strip():
         print("--- messages from navigation.py ---")
@@ -136,7 +141,7 @@ def annotate(angle_axes, rate_axes, rows):
                 axes.axvline(row["t"], color=color, linewidth=width,
                              linestyle=style, alpha=0.8)
             # Stagger the labels in three rows so that events which happen at
-            # the same moment (e.g. MOTORS_OFF then SQUARE_COMPLETE) stay apart.
+            # the same moment (e.g. MOTORS_OFF then PATH_COMPLETE) stay apart.
             angle_axes.annotate(
                 EVENT_LABELS[event],
                 xy=(row["t"], 1.0 - 0.075 * (level % 3)),
@@ -214,7 +219,8 @@ def summarise(rows):
         aftermath = [row for row in rows
                      if row["t"] > end_row["t"]]
         next_phase = next((row["t"] for row in aftermath
-                           if row["event"] in ("DRIVE_START", "MOTORS_OFF")),
+                           if row["event"] in ("DRIVE_START", "PAUSE_START",
+                                               "MOTORS_OFF")),
                           None)
         window = [row for row in aftermath
                   if next_phase is None or row["t"] < next_phase]
@@ -239,12 +245,17 @@ def main():
     parser.add_argument("--out", default="navigation_debug.png",
                         help="where to save the plot "
                              "(default: navigation_debug.png)")
+    parser.add_argument("--routine", metavar="FILE",
+                        help="routine file for navigation.py "
+                             "(default: navigation.py's own default)")
     args = parser.parse_args()
+
+    extra = ["--routine", args.routine] if args.routine else []
 
     if args.log:
         text = Path(args.log).read_text()
     else:
-        text = record(Path(args.csv))
+        text = record(Path(args.csv), extra)
 
     rows = parse_log(text)
     summarise(rows)
