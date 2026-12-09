@@ -1,30 +1,34 @@
 # Learning : Feedback
 
-This folder is about **feedback control**: using a sensor to measure what the robot is *actually* doing, and correcting the motors until it does what we *want*.
+This box is about **control using feedback**. We will attach a motion sensor to the robot so we can measure what it is *actually* doing, and correcting the motors until it does what we want.
 
-We will make the NB3 drive in a square:
+Say we want to make the NB3 drive in a square:
 
-1. drive forwards for 2 seconds,
-2. stop,
-3. turn 90 degrees to the right,
-4. repeat four times.
+1. drive forwards in a straight line,
+2. turn 90 degrees to the right,
+3. repeat four times.
 
-That sounds simple, but there is a catch. Two continuous-rotation servos are never perfectly matched, so "both wheels forwards" almost never means "straight ahead" - the robot curves. And "spin for half a second" never means exactly 90 degrees. The only way to do these things accurately is to **measure** the motion and correct it. That is feedback.
+The difficulty with "driving in a straight line" is that the two continuous-rotation servos that we we use for our wheels are never perfectly matched, so "both wheels forwards" almost never means "straight ahead" - the robot curves left or right. Similarly, "turn 90 degrees to the right" is impossible without knowing the exact speed of the motors. The only way to do these things accurately is to **measure** the motion and correct it. That is feedback.
+
+## The hardware
+
+- A **LSM6DSOX** 6-axis IMU (accelerometer + gyroscope) is connected to the Arduino Nano's I2C bus:
+   - **SDA to A4, SCL to A5**, plus 3.3V and GND.
+   - TODO: clarify Stemma QT wiring.
+- The IMU is mounted flat on the robot, so its **Z axis points straight up**. That means the Z gyroscope measures how fast the robot is turning left or right - its *angular velocity*.
+
+> **About the IMU:** The [Inertial Measurement Unit (IMU)](https://en.wikipedia.org/wiki/Inertial_measurement_unit) is a chip containing a 3-axis accelerometer and a 3-axis gyroscope. For an overview of how MEMS sensing works, see [this article](https://howtomechatronics.com/how-it-works/electrical-engineering/mems-accelerometer-gyrocope-magnetometer-arduino/).
+
+> **About I2C:** this is a communication bus (wires) and a protocol for communication between a microcontroller (your Arduino Nano) and a peripheral (the IMU). If you are curious about I2C, check out [Adafruit's guide on the topic](https://learn.adafruit.com/working-with-i2c-devices/overview).
+I2C commands are similar to our (char)(integer) command strings that we use with our RPi-Hindbrain communication, but generally more complicated. Assembling commands by hand is very tedious, so we will use an Arduino library provided by Adafruit specifically for the LSM6DSOX. This wraps up the I2c commands into developer-friendly functions.
 
 ## Files
 
 Name|Description
 :-------|:----------
-`hindbrain_with_sensing.ino`|The usual hindbrain servo controller, plus a `?` command that reports the LSM6DSOX accelerometer and gyroscope.
-`navigation.py`|Python script that drives the square using gyro feedback.
+`hindbrain_with_sensing.ino`|This is our hindbrain servo controller, extended to support a `?` command that reports the LSM6DSOX accelerometer and gyroscope.
+`navigation.py`|Example Python script that drives the robot in a square using gyro feedback.
 
-## The hardware
-
-- Two continuous-rotation servos drive the left and right wheels (pins D9 and D10).
-- A **LSM6DSOX** 6-axis IMU (accelerometer + gyroscope) is connected to the Arduino Nano's I2C bus: **SDA to A4, SCL to A5**, plus 3.3V and GND.
-- The IMU is mounted flat on the robot, so its **Z axis points straight up**. That means the Z gyroscope measures how fast the robot is turning left or right - its *angular velocity*.
-
-> **Note:** the IMU is not wired up yet. The sketch and script are written and ready, but nothing here has been tested on the robot. Treat the first run as an experiment.
 
 ---
 
@@ -174,7 +178,6 @@ We spin on the spot and stop as soon as $\theta$ reaches $-90^\circ$ ($-\pi/2$ r
 
    The last number is the Z gyro. Turn the robot by hand and watch it change sign.
 
-   The motor commands (`e`, `d`, `p`, `t`, `l`, `r`) are **silent** - they send nothing back. `?` is the only command that replies, which is why the Python client can simply read one line per query.
 5. On the Raspberry Pi, activate the LBB virtual environment (see the [virtual environment guide](../../../python/virtual_environments/README.md)) and run:
 
    ```bash
@@ -191,4 +194,3 @@ We spin on the spot and stop as soon as $\theta$ reaches $-90^\circ$ ($-\pi/2$ r
 - Drive a bigger square by increasing `DRIVE_TIME`. Does the turn still land at 90 degrees?
 - The gyro drifts over time. After a few squares, does the robot still drive straight? How could you measure and remove the drift?
 
-# FIN
