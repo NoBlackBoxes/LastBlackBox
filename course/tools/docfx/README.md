@@ -15,36 +15,77 @@ A push to `master` triggers [.github/workflows/deploy-docs.yml](../../../.github
 
 ### One-time setup
 
-Install the docfx CLI (requires the .NET 8 SDK):
+You need the .NET SDK 10 or later on both Windows and Linux (`dotnet --version` to check), because docfx 2.82.0 runs only on .NET 10 or newer. You also need Python 3. `build_all.py` uses Python's stdlib only; no `pip install` step. The Windows commands below run Python through [uv](https://docs.astral.sh/uv/getting-started/installation/), so install uv on Windows too.
+
+Install the docfx CLI as a global .NET tool, pinned to the version CI uses. The build scripts call `docfx` directly, so it must be a global tool on `PATH`. A plain `dotnet tool install docfx` (without `-g`) installs a local tool that the scripts cannot find.
+
+Windows (PowerShell):
 
 ```powershell
-dotnet tool install docfx
+dotnet tool install -g docfx --version 2.82.0
+docfx --version
 ```
 
-`build_all.py` uses Python's stdlib only; no `pip install` step.
+The global tools folder is `%USERPROFILE%\.dotnet\tools`. The .NET SDK installer normally adds it to your user `PATH`; if `docfx --version` is not found, open a new terminal, or add that folder to your user `PATH`.
+
+Linux (bash):
+
+```bash
+dotnet tool install -g docfx --version 2.82.0
+export PATH="$PATH:$HOME/.dotnet/tools"
+docfx --version
+```
+
+The global tools folder is `$HOME/.dotnet/tools`. Add the `export` line to `~/.bashrc` (or your shell's profile) so new terminals find `docfx`.
+
+To move to a newer docfx later, use `dotnet tool update -g docfx --version <x.y.z>` and change the version in [.github/workflows/deploy-docs.yml](../../../.github/workflows/deploy-docs.yml) to match. Check which .NET version the new docfx needs, and update `dotnet-version` in the workflow and the requirement above if it has moved.
 
 ### Build everything
+
+Windows:
 
 ```powershell
 uv run --no-project python course/tools/build_all.py
 ```
 
+Linux:
+
+```bash
+python3 course/tools/build_all.py
+```
+
 Output lands at `docs/<slug>/` (e.g. `docs/crick/`), with `docs/index.html` (landing page) and `docs/sitemap.xml` at the root. The script has five stages: interactive SVGs, engine READMEs, per-slug docfx sites, master sitemap, root assets. PYTHONPATH for the LBB import is set automatically.
 
-`uv run --no-project` bypasses the Microsoft Store Python shim on Windows. On Linux / Mac, plain `python course/tools/build_all.py` is fine.
+`uv run --no-project` bypasses the Microsoft Store Python shim on Windows. On Linux, use `python3`, since many distributions do not provide a `python` command; `uv run --no-project python ...` works there too if you have uv.
 
 ### Build just one course (faster iteration)
 
+Windows:
+
 ```powershell
 uv run --no-project python course/tools/docfx/build_site.py crick
+```
+
+Linux:
+
+```bash
+python3 course/tools/docfx/build_site.py crick
 ```
 
 Skips Stage 0 (SVGs) and Stage 1 (engine READMEs); assumes those are already up to date. Use when only touching docfx config or template files for one course.
 
 ### Serve locally
 
+Windows:
+
 ```powershell
 uv run --no-project python -m http.server -d docs 8000
+```
+
+Linux:
+
+```bash
+python3 -m http.server -d docs 8000
 ```
 
 Then [http://localhost:8000/](http://localhost:8000/). Stop with `Ctrl+C`.
@@ -185,10 +226,10 @@ Then commit and push to `master`. CI deploys to Pages.
 
 ## CI deployment
 
-[.github/workflows/deploy-docs.yml](../../../.github/workflows/deploy-docs.yml) runs `build_all.py` and publishes `docs/` to Pages on every push to `master`. The repo also needs:
+[.github/workflows/deploy-docs.yml](../../../.github/workflows/deploy-docs.yml) runs on every push to `master` and `course-sites`, and on manual runs (`workflow_dispatch`). Each run has two build jobs, both using the same pinned docfx global install and the same `build_all.py` as the local setup above. The Ubuntu job is the production build: it runs the same docfx install command and the same `python3 course/tools/build_all.py` command as the Linux instructions, and on `master` it uploads `docs/` as the Pages artifact, which the deploy job then publishes. The Windows job is a build check only: it builds the sites but uploads nothing, and a Windows failure shows on the run without blocking publishing. A failed Ubuntu build does block publishing. Runs on `course-sites`, or manual runs on any other branch, build only and leave the live site untouched. The repo also needs:
 
 - **Settings → Pages → Source = "GitHub Actions"** (one-time)
-- **Settings → Environments → github-pages → Deployment branches** allows `master` (default). Add any other branch you want to deploy from while developing.
+- **Settings → Environments → github-pages → Deployment branches** allows `master` (default). The workflow deploys only from `master`, so no other branch needs to be allowed.
 
 ---
 

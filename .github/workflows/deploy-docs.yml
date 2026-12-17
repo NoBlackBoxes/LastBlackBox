@@ -3,12 +3,17 @@
 # Prereq (one-time, manual): in repo Settings -> Pages, set Source to
 # "GitHub Actions". Without this the deploy job will fail.
 #
-# Triggers on master (production) and course-sites (so the live render can
-# be verified before merging). Remove the course-sites trigger once the
-# branch merges. workflow_dispatch is provided for manual reruns.
-#
-# Pages only serves one deployment at a time, so pushing to course-sites
-# overwrites whatever was last deployed from master and vice versa.
+# Triggers on master (production) and course-sites. Every run has two build
+# jobs. The build job runs on Ubuntu with the README's Linux commands; it is
+# the production build, and on master it uploads the Pages artifact. The
+# build-windows job is a check only: it builds on Windows and never uploads.
+# The deploy job runs only on master and needs only the Ubuntu build, so a
+# failed Linux build blocks the deploy and a failed Windows build does not.
+# Pushes to course-sites build only and never touch the live site. Remove
+# the course-sites trigger once the branch merges. workflow_dispatch is
+# provided for manual reruns; it deploys only when run on master. Only the
+# deploy job takes the pages concurrency group, so build-only runs never
+# queue behind or displace a deploy.
 
 name: Deploy docs
 
@@ -24,10 +29,6 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -36,27 +37,64 @@ jobs:
 
       - uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: 8.0.x
+          dotnet-version: 10.0.x
 
       - uses: actions/setup-python@v6
         with:
           python-version: "3.x"
 
       - name: Install docfx
+        shell: bash
         run: |
-          dotnet tool install -g docfx
+          dotnet tool install -g docfx --version 2.82.0
           echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
 
       - name: Build all sites
-        run: python course/tools/build_all.py
+        shell: bash
+        run: |
+          docfx --version
+          python3 course/tools/build_all.py
 
-      - uses: actions/upload-pages-artifact@v5
+      - if: github.ref == 'refs/heads/master'
+        uses: actions/upload-pages-artifact@v5
         with:
           path: docs
 
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.x"
+
+      # The global tools folder is %USERPROFILE%\.dotnet\tools on Windows.
+      # It is added to PATH explicitly so the build step finds docfx.
+      - name: Install docfx
+        shell: pwsh
+        run: |
+          dotnet tool install -g docfx --version 2.82.0
+          Join-Path ([Environment]::GetFolderPath('UserProfile')) '.dotnet' 'tools' |
+            Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+
+      - name: Build all sites
+        shell: pwsh
+        run: |
+          docfx --version
+          python course/tools/build_all.py
+
   deploy:
+    if: github.ref == 'refs/heads/master'
     needs: build
     runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
