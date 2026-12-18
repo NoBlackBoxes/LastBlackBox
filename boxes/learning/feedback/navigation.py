@@ -121,7 +121,7 @@ STOP = 90
 # Control constants - tune these for your robot
 #   The comments say what each one is; the readme says how it was chosen.
 # ---------------------------------------------------------------------------
-BASE_SPEED = 40        # average wheel speed while driving (0-90 servo units)
+BASE_SPEED = 80        # average wheel speed while driving (0-90 servo units)
 KP = 12.0              # rate gain: steering per rad/s (the heading's D term)
 KI = 250.0             # angle gain: steering per radian (the heading's P term)
 MAX_STEER = 45         # clamp on the steering command (servo units)
