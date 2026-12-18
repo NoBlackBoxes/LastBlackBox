@@ -1,0 +1,18 @@
+# Out and back: drive out for three seconds, turn around, drive back, and
+# turn around again. If the gyro feedback is doing its job the robot retraces
+# its own track, so this is a much stricter test than going round a square.
+#
+# One instruction per line. Blank lines, and anything after a '#', are ignored.
+#
+#   drive <seconds>          drive forwards, holding a straight heading
+#   left <degrees>           spin on the spot to the left
+#   right <degrees>          spin on the spot to the right
+#   move <seconds> <degrees> drive while turning (an arc)
+#   pause <seconds>          stop and wait
+#   repeat <n>               do the instructions that follow n times ...
+#   end                      ... up to here (may be nested)
+
+drive 3
+left 180
+drive 3
+left 180

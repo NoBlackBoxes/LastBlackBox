@@ -1,0 +1,9 @@
+# A square: four sides, each followed by a 90 degree turn to the right.
+# Run it with:  python navigation.py --routine routine_square.txt
+#
+# See routine.txt for the full list of instructions.
+
+repeat 4
+    drive 2
+    right 90
+end
