@@ -47,7 +47,6 @@ void loop() {
         // if the byte is a recognised command character, read the next integer (if necessary) and set the servo position accordingly
         switch(incomingByte) {
             case 'e': {
-                Serial.println("Enabling motors");
                 motorsEnabled = true;
                 leftWheel.attach(9);
                 rightWheel.attach(10);
@@ -56,7 +55,6 @@ void loop() {
                 break;
             }
             case 'd': {
-                Serial.println("Disabling motors");
                 motorsEnabled = false;
                 leftWheel.detach(); 
                 rightWheel.detach();
@@ -66,29 +64,21 @@ void loop() {
             }
             case 'p': {
                 int panAngle = Serial.parseInt();
-                Serial.print("Panning to ");
-                Serial.println(panAngle);
                 pan.write(panAngle);
                 break;
             }
             case 't': {
                 int tiltAngle = Serial.parseInt();
-                Serial.print("Tilting to ");
-                Serial.println(tiltAngle);
                 tilt.write(tiltAngle);
                 break;
             }
             case 'l': {
                 int leftWheelAngle = Serial.parseInt();
-                Serial.print("Setting left wheel to ");
-                Serial.println(leftWheelAngle);
                 leftWheel.write(leftWheelAngle);
                 break;
             }
             case 'r': {
                 int rightWheelAngle = Serial.parseInt();
-                Serial.print("Setting right wheel to ");
-                Serial.println(rightWheelAngle);
                 rightWheel.write(rightWheelAngle);
                 break;
             }
