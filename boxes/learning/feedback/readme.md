@@ -26,7 +26,7 @@ I2C commands are similar to our (char)(integer) command strings that we use with
 
 Name|Description
 :-------|:----------
-`hindbrain_with_sensing.ino`|This is our hindbrain servo controller, extended to support a `?` command that reports the LSM6DSOX accelerometer and gyroscope.
+`hindbrain_with_sensing.ino`|This is our hindbrain servo controller, extended to stream the LSM6DSOX accelerometer and gyroscope (`s`/`S`) and answer a one-off `?` query.
 `navigation.py`|Example Python script that drives the robot in a square using gyro feedback.
 
 
@@ -170,15 +170,15 @@ We spin on the spot and stop as soon as $\theta$ reaches $-90^\circ$ ($-\pi/2$ r
 1. Install the Arduino libraries with the Library Manager: **Adafruit LSM6DSOX** (it will also ask for **Adafruit Unified Sensor** and **Adafruit BusIO**).
 2. Wire the IMU: SDA to A4, SCL to A5, 3.3V and GND.
 3. Upload `hindbrain_with_sensing.ino` to the Arduino Nano.
-4. Open the Serial Monitor at 115200 baud and send `?`. You should get one line of six numbers, for example:
+4. Open the Serial Monitor at 115200 baud and send `s` to start streaming IMU lines (send `S` to stop), or `?` for a single line. Each line contains six comma-separated numbers, for example:
 
    ```
    0.1234,-0.0456,9.7812,0.0012,-0.0034,0.0007
    ```
 
-   The last number is the Z gyro. Turn the robot by hand and watch it change sign.
+   The last number is the Z gyro. Turn the robot by hand and watch it change sign. Because the lines have no prefix, they can also be plotted directly in the Arduino Serial Plotter.
 
-5. On the Raspberry Pi, activate the LBB virtual environment (see the [virtual environment guide](../../../python/virtual_environments/README.md)) and run:
+5. On the Raspberry Pi, activate the LBB virtual environment (see the [virtual environment guide](../../../python/virtual_environments/README.md)) and run (the script starts the IMU stream automatically):
 
    ```bash
    python navigation.py

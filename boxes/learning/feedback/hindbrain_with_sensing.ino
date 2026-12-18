@@ -17,20 +17,30 @@ Where <char> is one of:
  - r: right wheel servo
  - e: enable (engage motors)
  - d: disable (disengage motors)
- - ?: report the IMU sensor values (no integer needed)
+ - ?: report one IMU sensor line (no integer needed)
+ - s: start streaming IMU sensor values (no integer needed)
+ - S: stop streaming IMU sensor values (no integer needed)
 
 And <integer> is the desired position for the servo:
     - 0-180 for pan and tilt,
     - 0-180 for left and right wheels, where 90 is stop, 0 is full speed backwards, and 180 is full speed forwards
 
-The '?' command replies with one line of comma-separated values:
+IMU readings are emitted as plain comma-separated lines with no prefix:
     ax,ay,az,gx,gy,gz
 where ax,ay,az are acceleration in m/s^2 and gx,gy,gz are angular velocity in rad/s.
-If the IMU was not found at startup, the '?' command replies with an error message instead.
 
-All the motor commands (e, d, p, t, l, r) are silent - they send no reply. Only '?'
-produces output (apart from the two lines printed once at startup), so any line the
-host receives is either the answer to '?', or an error explaining that the IMU is missing.
+The 's' command starts streaming this line at about 50 Hz (every 20 ms) until the
+'S' command is received. Using plain CSV means the stream can also be plotted
+directly in the Arduino Serial Plotter. The '?' command still returns one line on
+demand.
+
+If the IMU was not found at startup, '?' and 's' print an error message instead.
+Startup and error messages are plain text, so host software should ignore any line
+that is not exactly six comma-separated numbers.
+
+All the motor commands (e, d, p, t, l, r) are silent - they send no reply. Apart
+from the two lines printed once at startup, the Arduino only produces output while
+streaming or in reply to '?'.
 
 Note: the right wheel servo is mounted in reverse, so a value LESS than 90 makes the right wheel drive the robot forwards (and a value greater than 90 drives it backwards). The left wheel is mounted normally (greater than 90 is forwards). Any host software that drives this sketch must account for this.
 
@@ -54,6 +64,9 @@ Servo pan, tilt, leftWheel, rightWheel; // declare Servo objects from the servo 
 Adafruit_LSM6DSOX lsm6dsox; // declare the IMU object
 bool imuOK = false; // flag to track whether the IMU was found at startup
 bool motorsEnabled = false; // flag to track whether the motors are enabled or disabled
+bool streaming = false; // flag to track whether IMU values are being streamed
+const unsigned long STREAM_INTERVAL_MS = 20; // emit an IMU line every 20 ms (~50 Hz)
+unsigned long lastStreamTime = 0; // variable to track the last time an IMU line was sent
 long lastLEDflashTime = 0; // variable to track the last time the LED was flashed
 
 void setup() {
@@ -75,13 +88,31 @@ void setup() {
     }
 }
 
+// Read the latest accelerometer/gyroscope values and print one CSV line.
+void send_imu_line() {
+    sensors_event_t accel, gyro, temp;
+    lsm6dsox.getEvent(&accel, &gyro, &temp);
+    // Send them on one line: ax,ay,az (m/s^2) then gx,gy,gz (rad/s)
+    Serial.print(accel.acceleration.x, 4);
+    Serial.print(",");
+    Serial.print(accel.acceleration.y, 4);
+    Serial.print(",");
+    Serial.print(accel.acceleration.z, 4);
+    Serial.print(",");
+    Serial.print(gyro.gyro.x, 4);
+    Serial.print(",");
+    Serial.print(gyro.gyro.y, 4);
+    Serial.print(",");
+    Serial.println(gyro.gyro.z, 4);
+}
+
 void loop() {
     if(Serial.available()){
         // Read the incoming byte:
         int incomingByte = Serial.read();
         // if the byte is a recognised command character, read the next integer (if necessary) and set the servo position accordingly
-        // Motor commands are silent: they send no reply. The only command that
-        // produces output is '?', so the host always knows what a line is.
+        // Motor commands are silent: they send no reply. Sensor values are
+        // emitted as plain CSV while streaming or in reply to '?'.
         switch(incomingByte) {
             case 'e': {
                 motorsEnabled = true;
@@ -119,27 +150,39 @@ void loop() {
                 rightWheel.write(rightWheelAngle);
                 break;
             }
+            case 's': {
+                if (!imuOK) {
+                    Serial.println("IMU not available");
+                    break;
+                }
+                streaming = true;
+                lastStreamTime = millis();
+                break;
+            }
+            case 'S': {
+                streaming = false;
+                break;
+            }
             case '?': {
                 if (!imuOK) {
                     Serial.println("IMU not available");
                     break;
                 }
-                // Read the latest accelerometer and gyroscope values
-                sensors_event_t accel, gyro, temp;
-                lsm6dsox.getEvent(&accel, &gyro, &temp);
-                // Send them on one line: ax,ay,az (m/s^2) then gx,gy,gz (rad/s)
-                Serial.print(accel.acceleration.x, 4);
-                Serial.print(",");
-                Serial.print(accel.acceleration.y, 4);
-                Serial.print(",");
-                Serial.print(accel.acceleration.z, 4);
-                Serial.print(",");
-                Serial.print(gyro.gyro.x, 4);
-                Serial.print(",");
-                Serial.print(gyro.gyro.y, 4);
-                Serial.print(",");
-                Serial.println(gyro.gyro.z, 4);
+                send_imu_line();
                 break;
+            }
+        }
+    }
+
+    // Emit IMU values at a fixed rate while streaming is enabled.
+    if (streaming && imuOK) {
+        unsigned long now = millis();
+        if (now - lastStreamTime >= STREAM_INTERVAL_MS) {
+            lastStreamTime = now;
+            // Only print if there is room for a whole line (~52 bytes max)
+            // so a slow or non-reading host can never block servo handling.
+            if (Serial.availableForWrite() >= 56) {
+                send_imu_line();
             }
         }
     }

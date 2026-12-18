@@ -1,11 +1,16 @@
 """Drive the NB3 robot in a square using gyro feedback (P control).
 
 The hindbrain (Arduino Nano) must be running "hindbrain_with_sensing.ino".
-It understands the usual wheel commands (l<angle>, r<angle>, e, d) plus a
-new query command:
+It understands the usual wheel commands (l<angle>, r<angle>, e, d) plus:
 
-    ?  ->  replies with one line: ax,ay,az,gx,gy,gz
-           acceleration in m/s^2, angular velocity in rad/s
+    s  ->  start streaming IMU lines: ax,ay,az,gx,gy,gz
+    S  ->  stop streaming
+    ?  ->  replies with a single line in the same format
+
+Each line contains acceleration in m/s^2 followed by angular velocity in
+rad/s. The line has no prefix, so the same stream works with the Arduino
+Serial Plotter. This script starts the stream and reads one new sample per
+control update.
 
 The robot drives forwards for 2 seconds, stops, turns 90 degrees to the
 right, and repeats - four times makes a square.
@@ -26,6 +31,7 @@ import serial
 # ---------------------------------------------------------------------------
 SERIAL_PORT = "/dev/ttyUSB0"
 BAUD_RATE = 115200
+SERIAL_TIMEOUT = 0.05   # seconds to wait for the next streamed line
 
 # ---------------------------------------------------------------------------
 # Servo conventions (same as drive.py)
@@ -45,7 +51,7 @@ TURN_TIMEOUT = 6.0     # give up on a turn after this many seconds
 GYRO_Z_SIGN = 1        # set to -1 if the IMU is mounted upside down
 
 # Open serial port (the Arduino resets when the port opens, so wait a moment)
-ser = serial.Serial(port=SERIAL_PORT, baudrate=BAUD_RATE, timeout=0.1)
+ser = serial.Serial(port=SERIAL_PORT, baudrate=BAUD_RATE, timeout=SERIAL_TIMEOUT)
 time.sleep(2.0)
 
 
@@ -56,8 +62,8 @@ def send(command):
 
 def set_wheels(left, right):
     """Set the two wheel servos, clamping to the valid 0-180 range."""
-    left = max(0, min(180, int(round(left))))
-    right = max(0, min(180, int(round(right))))
+    left = max(0, min(180, round(left)))
+    right = max(0, min(180, round(right)))
     send(f"l{left}")
     send(f"r{right}")
 
@@ -75,51 +81,55 @@ def stop():
     set_wheels(STOP, STOP)
 
 
-def read_imu():
-    """Ask the hindbrain for one IMU reading.
+def read_imu(timeout=None):
+    """Return (timestamp, values) from the next valid streamed line, or None.
 
-    Returns (ax, ay, az, gx, gy, gz), or None if the reply was not valid.
-    Motor commands are silent, so the answer to '?' is the only line the
-    hindbrain sends back.
+    The hindbrain streams plain CSV lines: ax,ay,az,gx,gy,gz. Any line that
+    is not exactly six numbers (startup or error text) is ignored.
     """
-    ser.reset_input_buffer()
-    send("?")
-    parts = ser.readline().decode(errors="ignore").strip().split(",")
-    if len(parts) != 6:
-        return None
-    try:
-        return tuple(float(p) for p in parts)
-    except ValueError:
-        return None
+    if timeout is None:
+        timeout = SERIAL_TIMEOUT
+    deadline = time.monotonic() + timeout
+    while True:
+        line = ser.readline()
+        if line:
+            parts = line.decode(errors="ignore").strip().split(",")
+            if len(parts) == 6:
+                try:
+                    values = tuple(float(p) for p in parts)
+                except ValueError:
+                    pass
+                else:
+                    return time.monotonic(), values
+        if time.monotonic() >= deadline:
+            return None
 
 
-def read_yaw_rate():
-    """Return the angular velocity around the vertical (Z) axis, in rad/s.
-
-    Positive means turning left (counter-clockwise seen from above).
-    """
-    reading = read_imu()
-    if reading is None:
-        return None
-    return GYRO_Z_SIGN * reading[5]  # gz is the last value on the line
+def settle(duration):
+    """Wait while draining the stream so stale samples do not pile up."""
+    end = time.monotonic() + duration
+    while time.monotonic() < end:
+        read_imu()
 
 
-def calibrate_gyro(samples=100):
+def calibrate_gyro(samples=100, timeout=5.0):
     """Measure the gyro's zero-rate bias while the robot is standing still."""
     print("Keep the robot still: calibrating gyro...")
     total = 0.0
     count = 0
-    for _ in range(samples):
-        rate = read_yaw_rate()
-        if rate is not None:
-            total += rate
-            count += 1
-        time.sleep(0.01)
+    deadline = time.monotonic() + timeout
+    while count < samples and time.monotonic() < deadline:
+        sample = read_imu()
+        if sample is None:
+            continue
+        _, values = sample
+        total += GYRO_Z_SIGN * values[5]  # gz is the last value on the line
+        count += 1
     if count == 0:
         raise RuntimeError("No IMU data received - is the hindbrain running "
-                           "hindbrain_with_sensing.ino?")
+                           "hindbrain_with_sensing.ino and streaming?")
     bias = total / count
-    print(f"Gyro bias: {bias:+.4f} rad/s")
+    print(f"Gyro bias: {bias:+.4f} rad/s ({count} samples)")
     return bias
 
 
@@ -131,11 +141,13 @@ def drive_straight(duration, bias):
     BASE_SPEED, so the robot keeps moving while it straightens itself out.
     """
     start = time.monotonic()
+    set_wheel_speeds(BASE_SPEED, BASE_SPEED)
     while time.monotonic() - start < duration:
-        rate = read_yaw_rate()
-        if rate is None:
+        sample = read_imu()
+        if sample is None:
             continue
-        yaw_rate = rate - bias
+        _, values = sample
+        yaw_rate = GYRO_Z_SIGN * values[5] - bias
 
         error = 0.0 - yaw_rate          # goal: no rotation at all
         turn = KP * error               # proportional correction
@@ -144,7 +156,6 @@ def drive_straight(duration, bias):
         # the right wheel and slows the left one, rotating the robot left.
         # The average speed stays BASE_SPEED, so we keep driving while we steer.
         set_wheel_speeds(BASE_SPEED - turn, BASE_SPEED + turn)
-        time.sleep(0.02)
     stop()
 
 
@@ -154,22 +165,20 @@ def turn_right_90(bias):
     angle = 0.0
     last = time.monotonic()
     start = last
+
+    # Spin right: left wheel forwards, right wheel backwards
+    set_wheel_speeds(TURN_SPEED, -TURN_SPEED)
     while angle > target:
         if time.monotonic() - start > TURN_TIMEOUT:
             print("Turn timed out - check GYRO_Z_SIGN and the gyro wiring")
             break
-        rate = read_yaw_rate()
-        now = time.monotonic()
-        if rate is None:
-            last = now
+        sample = read_imu()
+        if sample is None:
             continue
-        yaw_rate = rate - bias
+        now, values = sample
+        yaw_rate = GYRO_Z_SIGN * values[5] - bias
         angle += yaw_rate * (now - last)  # integrate angular velocity -> angle
         last = now
-
-        # Spin right: left wheel forwards, right wheel backwards
-        set_wheel_speeds(TURN_SPEED, -TURN_SPEED)
-        time.sleep(0.01)
     stop()
 
 
@@ -177,19 +186,22 @@ def turn_right_90(bias):
 # Main: drive a square
 # ---------------------------------------------------------------------------
 print("Motors enabled")
+ser.reset_input_buffer()  # drop startup text so parsing starts clean
 send("e")
+send("s")                 # start the IMU stream
 try:
     bias = calibrate_gyro()
     for side in range(4):
         print(f"Side {side + 1}: forwards for {DRIVE_TIME:.0f} s")
         drive_straight(DRIVE_TIME, bias)
-        time.sleep(0.3)  # let the robot settle before turning
+        settle(0.3)  # let the robot settle before turning
         print("Turning 90 degrees right")
         turn_right_90(bias)
-        time.sleep(0.3)
+        settle(0.3)
     print("Square complete")
 finally:
     stop()
+    send("S")  # stop the IMU stream
     send("d")
     time.sleep(0.2)
     ser.close()
