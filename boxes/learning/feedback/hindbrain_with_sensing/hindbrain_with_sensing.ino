@@ -17,30 +17,25 @@ Where <char> is one of:
  - r: right wheel servo
  - e: enable (engage motors)
  - d: disable (disengage motors)
- - ?: report one IMU sensor line (no integer needed)
- - s: start streaming IMU sensor values (no integer needed)
- - S: stop streaming IMU sensor values (no integer needed)
 
 And <integer> is the desired position for the servo:
     - 0-180 for pan and tilt,
     - 0-180 for left and right wheels, where 90 is stop, 0 is full speed backwards, and 180 is full speed forwards
 
-IMU readings are emitted as plain comma-separated lines with no prefix:
+IMU readings are emitted continuously as plain comma-separated lines with no prefix:
     ax,ay,az,gx,gy,gz
 where ax,ay,az are acceleration in m/s^2 and gx,gy,gz are angular velocity in rad/s.
 
-The 's' command starts streaming this line at about 50 Hz (every 20 ms) until the
-'S' command is received. Using plain CSV means the stream can also be plotted
-directly in the Arduino Serial Plotter. The '?' command still returns one line on
-demand.
+The stream starts automatically once the IMU is initialised and runs at about 50 Hz
+(every 20 ms). Using plain CSV means the stream can also be plotted directly in
+the Arduino Serial Plotter.
 
-If the IMU was not found at startup, '?' and 's' print an error message instead.
-Startup and error messages are plain text, so host software should ignore any line
-that is not exactly six comma-separated numbers.
+If the IMU was not found at startup, an error message is printed and no IMU data is
+sent. Startup and error messages are plain text, so host software should ignore any
+line that is not exactly six comma-separated numbers.
 
 All the motor commands (e, d, p, t, l, r) are silent - they send no reply. Apart
-from the two lines printed once at startup, the Arduino only produces output while
-streaming or in reply to '?'.
+from any startup/error message, the Arduino only produces output while streaming.
 
 Note: the right wheel servo is mounted in reverse, so a value LESS than 90 makes the right wheel drive the robot forwards (and a value greater than 90 drives it backwards). The left wheel is mounted normally (greater than 90 is forwards). Any host software that drives this sketch must account for this.
 
@@ -52,8 +47,8 @@ The builtin LED will flash to indicate that the motors are powered.
 Important: commands must end with a newline character (linefeed or carriage return).
 The arduino serial monitor adds this automatically, but PySerial does not.
 
-Libraries required (install with the Arduino Library Manager):
- - "Adafruit LSM6DSOX" (which also needs "Adafruit Unified Sensor" and "Adafruit BusIO")
+Libraries required (install with arduino-cli or the Arduino Library Manager):
+ - "Adafruit LSM6DS" (which also needs "Adafruit Unified Sensor" and "Adafruit BusIO")
 */
 
 #include <Servo.h>
@@ -64,7 +59,6 @@ Servo pan, tilt, leftWheel, rightWheel; // declare Servo objects from the servo 
 Adafruit_LSM6DSOX lsm6dsox; // declare the IMU object
 bool imuOK = false; // flag to track whether the IMU was found at startup
 bool motorsEnabled = false; // flag to track whether the motors are enabled or disabled
-bool streaming = false; // flag to track whether IMU values are being streamed
 const unsigned long STREAM_INTERVAL_MS = 20; // emit an IMU line every 20 ms (~50 Hz)
 unsigned long lastStreamTime = 0; // variable to track the last time an IMU line was sent
 long lastLEDflashTime = 0; // variable to track the last time the LED was flashed
@@ -74,17 +68,21 @@ void setup() {
     pinMode(13, OUTPUT); // Set the builtin LED pin as an output
     digitalWrite(13, LOW); // Initialize the builtin LED to off
 
+    // Limit I2C waits so a missing or stuck IMU cannot freeze the sketch.
+    // Wire has no timeout by default on AVR, and a floating or shorted SDA/SCL
+    // line can otherwise block begin_I2C() forever during setup.
+    Wire.setWireTimeout(25000, true);
+
     // Start the IMU on the I2C bus (A4 = SDA, A5 = SCL on the Nano).
     // The LSM6DSOX answers at address 0x6A by default (0x6B if SA0 is pulled high).
     if (!lsm6dsox.begin_I2C()) {
         Serial.println("LSM6DSOX not found - check the I2C wiring (SDA->A4, SCL->A5)");
     } else {
-        lsm6dsox.setAccelRange(LSM6DSOX_ACCEL_RANGE_2_G);
-        lsm6dsox.setGyroRange(LSM6DSOX_GYRO_RANGE_250_DPS);
-        lsm6dsox.setAccelDataRate(LSM6DSOX_RATE_104_HZ);
-        lsm6dsox.setGyroDataRate(LSM6DSOX_RATE_104_HZ);
+        lsm6dsox.setAccelRange(LSM6DS_ACCEL_RANGE_2_G);
+        lsm6dsox.setGyroRange(LSM6DS_GYRO_RANGE_250_DPS);
+        lsm6dsox.setAccelDataRate(LSM6DS_RATE_104_HZ);
+        lsm6dsox.setGyroDataRate(LSM6DS_RATE_104_HZ);
         imuOK = true;
-        Serial.println("LSM6DSOX ready");
     }
 }
 
@@ -112,7 +110,7 @@ void loop() {
         int incomingByte = Serial.read();
         // if the byte is a recognised command character, read the next integer (if necessary) and set the servo position accordingly
         // Motor commands are silent: they send no reply. Sensor values are
-        // emitted as plain CSV while streaming or in reply to '?'.
+        // emitted automatically as plain CSV.
         switch(incomingByte) {
             case 'e': {
                 motorsEnabled = true;
@@ -150,32 +148,11 @@ void loop() {
                 rightWheel.write(rightWheelAngle);
                 break;
             }
-            case 's': {
-                if (!imuOK) {
-                    Serial.println("IMU not available");
-                    break;
-                }
-                streaming = true;
-                lastStreamTime = millis();
-                break;
-            }
-            case 'S': {
-                streaming = false;
-                break;
-            }
-            case '?': {
-                if (!imuOK) {
-                    Serial.println("IMU not available");
-                    break;
-                }
-                send_imu_line();
-                break;
-            }
         }
     }
 
-    // Emit IMU values at a fixed rate while streaming is enabled.
-    if (streaming && imuOK) {
+    // Emit IMU values continuously at a fixed rate.
+    if (imuOK) {
         unsigned long now = millis();
         if (now - lastStreamTime >= STREAM_INTERVAL_MS) {
             lastStreamTime = now;

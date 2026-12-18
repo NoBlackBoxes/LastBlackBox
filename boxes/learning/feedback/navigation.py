@@ -1,16 +1,14 @@
 """Drive the NB3 robot in a square using gyro feedback (P control).
 
 The hindbrain (Arduino Nano) must be running "hindbrain_with_sensing.ino".
-It understands the usual wheel commands (l<angle>, r<angle>, e, d) plus:
+It understands the usual wheel commands (l<angle>, r<angle>, e, d) and streams
+IMU lines continuously:
 
-    s  ->  start streaming IMU lines: ax,ay,az,gx,gy,gz
-    S  ->  stop streaming
-    ?  ->  replies with a single line in the same format
+    ax,ay,az,gx,gy,gz
 
 Each line contains acceleration in m/s^2 followed by angular velocity in
 rad/s. The line has no prefix, so the same stream works with the Arduino
-Serial Plotter. This script starts the stream and reads one new sample per
-control update.
+Serial Plotter. This script reads one new sample per control update.
 
 The robot drives forwards for 2 seconds, stops, turns 90 degrees to the
 right, and repeats - four times makes a square.
@@ -127,7 +125,7 @@ def calibrate_gyro(samples=100, timeout=5.0):
         count += 1
     if count == 0:
         raise RuntimeError("No IMU data received - is the hindbrain running "
-                           "hindbrain_with_sensing.ino and streaming?")
+                           "hindbrain_with_sensing.ino?")
     bias = total / count
     print(f"Gyro bias: {bias:+.4f} rad/s ({count} samples)")
     return bias
@@ -186,9 +184,8 @@ def turn_right_90(bias):
 # Main: drive a square
 # ---------------------------------------------------------------------------
 print("Motors enabled")
-ser.reset_input_buffer()  # drop startup text so parsing starts clean
+ser.reset_input_buffer()  # drop samples received while the Arduino reset
 send("e")
-send("s")                 # start the IMU stream
 try:
     bias = calibrate_gyro()
     for side in range(4):
@@ -201,7 +198,6 @@ try:
     print("Square complete")
 finally:
     stop()
-    send("S")  # stop the IMU stream
     send("d")
     time.sleep(0.2)
     ser.close()
