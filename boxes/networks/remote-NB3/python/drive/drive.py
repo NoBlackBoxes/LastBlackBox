@@ -116,13 +116,13 @@ def main():
             return True
 
         if key == "i":             # tilt up
-            tilt = min(tilt - STEP, MAX_ANGLE)
+            tilt = min(tilt + STEP, MAX_ANGLE)
             send(f"t{tilt}")
             print(f"\rTilt: {tilt} (press 'q' to quit)    ", end="", flush=True)
             return True
 
         if key == "k":             # tilt down
-            tilt = max(tilt + STEP, MIN_ANGLE)
+            tilt = max(tilt - STEP, MIN_ANGLE)
             send(f"t{tilt}")
             print(f"\rTilt: {tilt} (press 'q' to quit)    ", end="", flush=True)
             return True
