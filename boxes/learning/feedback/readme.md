@@ -29,7 +29,7 @@ Name|Description
 `hindbrain_with_sensing.ino`|This is our hindbrain servo controller, extended to stream the LSM6DSOX accelerometer and gyroscope automatically.
 `navigation.py`|Example Python script that drives the robot in a square using gyro feedback.
 `demo_imu.py`|Terminal demo that draws a 3D box rotating with the IMU orientation (ANSI/Braille, no extra dependencies).
-
+![Gif of the demo_IMU script](IMU_demo.gif)
 
 ---
 
