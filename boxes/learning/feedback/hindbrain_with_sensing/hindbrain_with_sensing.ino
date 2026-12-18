@@ -7,7 +7,7 @@ the accelerometer and gyroscope values over serial.
 
 Wiring: continuous rotation servo for the left and right driving wheels on pins D9 and D10, respectively.
 Standard servos for pan and tilt on pins D3 and D4, respectively.
-The LSM6DSOX IMU is connected to the I2C bus: SDA to A4, SCL to A5 (and 3.3V and GND).
+The LSM6DSOX IMU is connected to the I2C bus: SDA to A4, SCL to A5 (and 5V and GND).
 Commands are sent from the Raspberry Pi to the Arduino Nano over serial (115200 baud), one line per command:
     <char><integer>
 Where <char> is one of:

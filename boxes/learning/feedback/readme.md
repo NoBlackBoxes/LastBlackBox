@@ -13,8 +13,7 @@ The difficulty with "driving in a straight line" is that the two continuous-rota
 ## The hardware
 
 - A **LSM6DSOX** 6-axis IMU (accelerometer + gyroscope) is connected to the Arduino Nano's I2C bus:
-   - **SDA to A4, SCL to A5**, plus 3.3V and GND.
-   - TODO: clarify Stemma QT wiring.
+   - Using the STEMMA QT cable: **blue to A4 (SDA)**, **yellow to A5 (SCL)**, **red to 5V**, **black to GND**.
 - The IMU is mounted flat on the robot, so its **Z axis points straight up**. That means the Z gyroscope measures how fast the robot is turning left or right - its *angular velocity*.
 
 > **About the IMU:** The [Inertial Measurement Unit (IMU)](https://en.wikipedia.org/wiki/Inertial_measurement_unit) is a chip containing a 3-axis accelerometer and a 3-axis gyroscope. For an overview of how MEMS sensing works, see [this article](https://howtomechatronics.com/how-it-works/electrical-engineering/mems-accelerometer-gyrocope-magnetometer-arduino/).
@@ -175,7 +174,7 @@ We spin on the spot and stop as soon as $\theta$ reaches $-90^\circ$ ($-\pi/2$ r
    ```
 
    This also installs the dependencies **Adafruit Unified Sensor** and **Adafruit BusIO**. In the Arduino IDE, search for **Adafruit LSM6DS** in the Library Manager and accept the dependencies when prompted.
-2. Wire the IMU: SDA to A4, SCL to A5, 3.3V and GND.
+2. Wire the IMU: blue to A4 (SDA), yellow to A5 (SCL), red to 5V, black to GND.
 3. Upload `hindbrain_with_sensing.ino` to the Arduino Nano.
 4. Open the Serial Monitor at 115200 baud. The sketch starts streaming IMU lines automatically at about 50 Hz. Each line contains six comma-separated numbers, for example:
 
