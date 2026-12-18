@@ -57,10 +57,10 @@ def open_serial():
         try:
             ser = serial.Serial(port=port, baudrate=BAUDRATE)
         except (serial.SerialException, OSError) as error:
-            print(f"Could not open {port}: {error}")
             continue
         print(f"Connected to {port}")
         return ser
+    print(f"Could not open serial port; is your Arduino connected?")
     return None
 
 def main():
